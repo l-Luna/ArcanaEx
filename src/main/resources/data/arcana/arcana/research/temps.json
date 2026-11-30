@@ -32,7 +32,8 @@
       ],
       "category": "arcana:artifice",
       "parents": [
-        "&arcana:artifice_root"
+        "&arcana:artifice_root",
+        "arcana:alumentum"
       ],
       "meta": [
         "tmp_base"
@@ -87,7 +88,8 @@
       ],
       "category": "arcana:artifice",
       "parents": [
-        "&arcana:artifice_root"
+        "&arcana:artifice_root",
+        "arcana:magical_metallurgy"
       ],
       "meta": [
         "tmp_base"
@@ -412,7 +414,8 @@
       ],
       "category": "arcana:auromancy",
       "parents": [
-        "&arcana:wand_foci"
+        "&arcana:wand_foci",
+        "arcana:alchemical_glass"
       ],
       "meta": [
         "tmp_base"
@@ -498,7 +501,8 @@
       ],
       "category": "arcana:artifice",
       "parents": [
-        "&arcana:adorned_ring"
+        "&arcana:adorned_ring",
+        "arcana:light_focus"
       ],
       "meta": [
         "tmp_base"
@@ -581,7 +585,8 @@
       ],
       "category": "arcana:artifice",
       "parents": [
-        "&/arcana:artifice_root"
+        "&/arcana:artifice_root",
+        "arcana:tmp/silverleaf"
       ],
       "meta": [
         "tmp_base"

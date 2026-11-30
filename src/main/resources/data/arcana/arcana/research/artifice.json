@@ -218,7 +218,7 @@
       "category": "arcana:artifice",
       "parents": [
         "arcana:artifice_root",
-        "arcana:alchemy_root"
+        "arcana:magical_metallurgy"
       ],
       "x": 0,
       "y": 2,

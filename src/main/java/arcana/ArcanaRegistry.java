@@ -2,7 +2,6 @@ package arcana;
 
 import arcana.api.Cap;
 import arcana.api.Core;
-import arcana.api.CustomCreativePresentationItem;
 import arcana.aspects.Aspect;
 import arcana.aspects.Aspects;
 import arcana.blocks.*;
@@ -25,6 +24,8 @@ import arcana.entities.wisps.WispEntity;
 import arcana.fluids.ArcanaFluid;
 import arcana.fluids.PutrefactionFluid;
 import arcana.fluids.TaintGooFluid;
+import arcana.integration.connector.Connector;
+import arcana.integration.connector.SubGroupProxy;
 import arcana.items.*;
 import arcana.items.components.ArcanaDataComponents;
 import arcana.items.creative.FluxSpongeItem;
@@ -48,7 +49,6 @@ import arcana.worldgen.underground.SpikeFeature;
 import arcana.worldgen.vegetation.*;
 import com.unascribed.lib39.weld.api.BigBlock;
 import com.unascribed.lib39.weld.api.BigBlockItem;
-import de.dafuqs.fractal.api.ItemSubGroup;
 import dev.emi.trinkets.api.TrinketItem;
 import dev.emi.trinkets.api.TrinketsAttributeModifiersComponent;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
@@ -809,11 +809,15 @@ public final class ArcanaRegistry{
 	public static final ItemGroup MAIN_GROUP = FabricItemGroup.builder()
 			.icon(() -> new ItemStack(ARCANUM))
 			.entries((ctx, entries) -> {
-				for(ItemSubGroup subGroup : smuggleTab().fractal$getChildren())
+				// neoforge requires some item to be added directly to the group to be visible, but fabric requires no duplicate items
+				if(Connector.isInstalled())
+					entries.add(ARCANUM, ItemGroup.StackVisibility.PARENT_TAB_ONLY);
+				for(ItemGroup subGroup : SubGroupProxy.getSubGroups(smuggleTab())){
+					subGroup.updateEntries(ctx);
 					entries.addAll(subGroup.getSearchTabStacks(), ItemGroup.StackVisibility.PARENT_AND_SEARCH_TABS);
+				}
 			})
 			.displayName(Text.translatable("item_group.arcana.arcana"))
-			.noRenderedName()
 			.build();
 	
 	public static final List<Item> ITEMS = new ArrayList<>();
@@ -1543,15 +1547,7 @@ public final class ArcanaRegistry{
 		return MAIN_GROUP;
 	}
 	
-	private static ItemSubGroup createSubTab(Tab tab){
-		String lowercase = tab.name().toLowerCase(Locale.ROOT);
-		return new ItemSubGroup.Builder(MAIN_GROUP, arcId(lowercase), Text.translatable("item_group.arcana." + lowercase)).entries((ctx, entries) -> {
-			for(Item item : ITEMS_BY_TAB.get(tab)){
-				if(item instanceof CustomCreativePresentationItem presentation)
-					presentation.addToTab(entries);
-				else
-					entries.add(item.getDefaultStack());
-			}
-		}).build();
+	private static void createSubTab(Tab tab){
+		SubGroupProxy.createSubGroup(MAIN_GROUP, ITEMS_BY_TAB.get(tab), tab.name().toLowerCase(Locale.ROOT));
 	}
 }

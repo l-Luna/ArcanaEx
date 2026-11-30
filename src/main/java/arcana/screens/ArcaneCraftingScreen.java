@@ -298,7 +298,9 @@ public class ArcaneCraftingScreen extends HandledScreen<ArcaneCraftingScreen.Han
 			public void onTakeItem(PlayerEntity player, ItemStack stack){
 				World world = player.getWorld();
 				RecipeManager manager = world.getRecipeManager();
-				Optional<RecipeEntry<ArcaneCraftingRecipe>> arcaneCrafting = manager.getFirstMatch(ShapedArcaneCraftingRecipe.TYPE, inv.createRecipeInput(), world);
+				CraftingRecipeInput.Positioned positionedInput = inv.createPositionedRecipeInput();
+				CraftingRecipeInput input = positionedInput.input();
+				Optional<RecipeEntry<ArcaneCraftingRecipe>> arcaneCrafting = manager.getFirstMatch(ShapedArcaneCraftingRecipe.TYPE, input, world);
 				arcaneCrafting.ifPresent(recipe -> {
 					// also take required aspects
 					ItemStack wandStack = wand.getStack(0);
@@ -316,26 +318,29 @@ public class ArcaneCraftingScreen extends HandledScreen<ArcaneCraftingScreen.Han
 					cci.onCraft(stack, inv);
 				DefaultedList<ItemStack> remains;
 				if(arcaneCrafting.isPresent())
-					remains = player.getWorld().getRecipeManager().getRemainingStacks(ShapedArcaneCraftingRecipe.TYPE, inv.createRecipeInput(), player.getWorld());
+					remains = arcaneCrafting.get().value().getRemainder(input);
 				else
-					remains = player.getWorld().getRecipeManager().getRemainingStacks(RecipeType.CRAFTING, inv.createRecipeInput(), player.getWorld());
+					remains = player.getWorld().getRecipeManager().getRemainingStacks(RecipeType.CRAFTING, input, world);
 				
-				for(int i = 0; i < remains.size(); ++i){
-					ItemStack inputStack = inv.getStack(i);
-					ItemStack remainingStack = remains.get(i);
-					if(!inputStack.isEmpty()){
-						inv.removeStack(i, 1);
-						inputStack = inv.getStack(i);
-					}
-					
-					if(!remainingStack.isEmpty()){
-						if(inputStack.isEmpty())
-							inv.setStack(i, remainingStack);
-						else if(ItemStack.areItemsAndComponentsEqual(inputStack, remainingStack)){
-							remainingStack.increment(inputStack.getCount());
-							inv.setStack(i, remainingStack);
-						}else if(!player.getInventory().insertStack(remainingStack))
-							player.dropItem(remainingStack, false);
+				for(int y = 0; y < input.getHeight(); y++){
+					for(int x = 0; x < input.getWidth(); x++){
+						int idx = x + positionedInput.left() + (y + positionedInput.top()) * inv.getWidth();
+						ItemStack curStack = inv.getStack(idx);
+						ItemStack remainderStack = remains.get(x + y * input.getWidth());
+						if(!curStack.isEmpty()){
+							inv.removeStack(idx, 1);
+							curStack = inv.getStack(idx);
+						}
+						
+						if(!remainderStack.isEmpty()){
+							if(curStack.isEmpty())
+								inv.setStack(idx, remainderStack);
+							else if(ItemStack.areItemsAndComponentsEqual(curStack, remainderStack)){
+								remainderStack.increment(curStack.getCount());
+								inv.setStack(idx, remainderStack);
+							}else if(!player.getInventory().insertStack(remainderStack))
+								player.dropItem(remainderStack, false);
+						}
 					}
 				}
 			}

@@ -40,6 +40,7 @@ public abstract class ArcanaFluid extends FlowableFluid{
 	public abstract float getEntityPushStrength(Entity entity);
 	public abstract float getEntityDragFactor(Entity entity);
 	public abstract float getEntitySpeedFactor(Entity entity);
+	public abstract float getEntitySinkFactor(Entity entity);
 	public void onEntityInteractTick(Entity entity){}
 	
 	//

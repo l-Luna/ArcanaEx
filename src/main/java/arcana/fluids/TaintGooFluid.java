@@ -63,6 +63,10 @@ public class TaintGooFluid extends ArcanaFluid{
 		return 0.017f;
 	}
 	
+	public float getEntitySinkFactor(Entity entity){
+		return 0.16f;
+	}
+	
 	public void onEntityInteractTick(Entity entity){
 		RegistryEntry<StatusEffect> e = ArcanaRegistry.TAINTED.entry();
 		if(entity instanceof LivingEntity lem && (lem.getWorld().getTime() % 80 == 0 || !lem.hasStatusEffect(e)))

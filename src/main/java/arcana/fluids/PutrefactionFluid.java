@@ -55,7 +55,11 @@ public class PutrefactionFluid extends ArcanaFluid{
 	}
 	
 	public float getEntitySpeedFactor(Entity entity){
-		return 0.1f;
+		return 0.03f;
+	}
+	
+	public float getEntitySinkFactor(Entity entity){
+		return 0.12f;
 	}
 	
 	protected boolean isInfinite(World world){

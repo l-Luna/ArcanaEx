@@ -9,6 +9,7 @@ import arcana.cca_components.Researcher;
 import arcana.research.BuiltinResearch;
 import arcana.research.Research;
 import arcana.screens.DistilleryPathfinderScreen;
+import arcana.util.ArrayInventory;
 import arcana.world.AuraWorld;
 import arcana.world.FluxOrigin;
 import net.fabricmc.fabric.api.registry.FuelRegistry;
@@ -17,20 +18,25 @@ import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.entity.ItemEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
-import net.minecraft.inventory.SimpleInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
+import net.minecraft.nbt.NbtElement;
 import net.minecraft.network.listener.ClientPlayPacketListener;
 import net.minecraft.network.packet.Packet;
 import net.minecraft.network.packet.s2c.play.BlockEntityUpdateS2CPacket;
+import net.minecraft.particle.ParticleTypes;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.screen.NamedScreenHandlerFactory;
 import net.minecraft.screen.PropertyDelegate;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.server.world.ServerWorld;
+import net.minecraft.sound.SoundCategory;
+import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.random.Random;
 import net.minecraft.world.World;
+import org.joml.Vector3f;
 
 import java.util.Optional;
 import java.util.UUID;
@@ -39,7 +45,7 @@ public class DistilleryPathfinderBlockEntity extends BlockEntity implements Name
 	
 	private static final Text title = Text.translatable("block.arcana.distillery_pathfinder");
 	
-	public SimpleInventory material = new SimpleInventory(1), fuel = new SimpleInventory(1);
+	public ArrayInventory inventory = new ArrayInventory(2);
 	public int burnTime, maxBurnTime, progress;
 	public Optional<UUID> ownerUuid = Optional.empty();
 	
@@ -69,14 +75,12 @@ public class DistilleryPathfinderBlockEntity extends BlockEntity implements Name
 	
 	public DistilleryPathfinderBlockEntity(BlockPos pos, BlockState state){
 		super(ArcanaRegistry.DISTILLERY_PATHFINDER_BE, pos, state);
-		material.addListener(__ -> markDirty());
-		fuel.addListener(__ -> markDirty());
+		inventory.addListener(__ -> markDirty());
 	}
 	
 	protected void writeNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registryLookup){
 		super.writeNbt(nbt, registryLookup);
-		nbt.put("material", material.getStack(0).encodeAllowEmpty(registryLookup));
-		nbt.put("fuel", fuel.getStack(0).encodeAllowEmpty(registryLookup));
+		nbt.put("inventory", inventory.toNbtList(registryLookup));
 		
 		nbt.putInt("burnTime", burnTime);
 		nbt.putInt("maxBurnTime", maxBurnTime);
@@ -85,10 +89,9 @@ public class DistilleryPathfinderBlockEntity extends BlockEntity implements Name
 		ownerUuid.ifPresent(uuid -> nbt.putUuid("owner", uuid));
 	}
 	
-	public void readNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registryLookup){
-		super.readNbt(nbt, registryLookup);
-		material.setStack(0, ItemStack.fromNbtOrEmpty(registryLookup, nbt.getCompound("material")));
-		fuel.setStack(0, ItemStack.fromNbtOrEmpty(registryLookup, nbt.getCompound("fuel")));
+	public void readNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup lookup){
+		super.readNbt(nbt, lookup);
+		inventory.readNbtList(nbt.getList("inventory", NbtElement.COMPOUND_TYPE), lookup);
 		
 		burnTime = nbt.getInt("burnTime");
 		maxBurnTime = nbt.getInt("maxBurnTime");
@@ -98,9 +101,9 @@ public class DistilleryPathfinderBlockEntity extends BlockEntity implements Name
 			ownerUuid = Optional.of(nbt.getUuid("owner"));
 	}
 	
-	public void tick(World world, BlockPos pos, BlockState state){
+	public void tick(World world, BlockPos pos){
 		// no material? no problem
-		ItemStack material = this.material.getStack(0), fuel = this.fuel.getStack(0);
+		ItemStack material = inventory.getStack(0), fuel = inventory.getStack(1);
 		boolean canActivate = !material.isEmpty()
 				&& (burnTime > 0 || (!fuel.isEmpty() && FuelRegistry.INSTANCE.get(fuel.getItem()) > 0))
 				&& !ItemAspectRegistry.get(material).isEmpty();
@@ -125,12 +128,13 @@ public class DistilleryPathfinderBlockEntity extends BlockEntity implements Name
 		if(progress > 13 * 20){
 			AspectMap materialAspects = ItemAspectRegistry.get(material);
 			// pick 3 random aspects the item has to generate crystals for
+			Vector3f center = getPos().toCenterPos().toVector3f();
+			Random rng = world.random;
 			for(int i = 0; i < 3; i++){
-				Aspect a = materialAspects.aspectByIndex(world.random.nextInt(materialAspects.size()));
+				Aspect a = materialAspects.aspectByIndex(rng.nextInt(materialAspects.size()));
 				ItemStack crystalStack = new ItemStack(Aspects.crystals.get(a));
-				BlockPos p = getPos();
-				ItemEntity crystalEntity = new ItemEntity(world, p.getX() + 0.5f, p.getY() + 1, p.getZ() + 0.5f, crystalStack);
-				crystalEntity.addVelocity((world.random.nextFloat() - 0.5f) / 4f, 0.3f + world.random.nextFloat() / 3f, (world.random.nextFloat() - 0.5f) / 4f);
+				ItemEntity crystalEntity = new ItemEntity(world, center.x, center.y, center.z, crystalStack);
+				crystalEntity.addVelocity((rng.nextFloat() - 0.5f) / 4f, 0.3f + rng.nextFloat() / 3f, (rng.nextFloat() - 0.5f) / 4f);
 				world.spawnEntity(crystalEntity);
 			}
 			
@@ -138,6 +142,12 @@ public class DistilleryPathfinderBlockEntity extends BlockEntity implements Name
 			markDirty(); // lol
 			world.setBlockState(pos, ArcanaRegistry.TAINT_GOO.getDefaultState());
 			AuraWorld.from(world).incrementFlux(12, FluxOrigin.DISTILLERY_FAILURE, pos);
+			
+			world.playSound(center.x, center.y, center.z, SoundEvents.ENTITY_GENERIC_EXPLODE.value(), SoundCategory.BLOCKS, 1.4f, 1.1f, true);
+			world.addParticle(ParticleTypes.EXPLOSION_EMITTER, center.x, center.y, center.z, 1, 0, 0);
+			for(int i = 0; i < 5; i++)
+				world.addParticle(ArcanaRegistry.FLUX_BUBBLE, center.x + rng.nextFloat(), center.y + rng.nextFloat(), center.z + rng.nextFloat(), 0, 0.02, 0);
+			
 			// TODO: close any screens of this block
 			
 			if(ownerUuid.isPresent() && world instanceof ServerWorld sw && sw.getEntity(ownerUuid.get()) instanceof PlayerEntity pe){
@@ -153,7 +163,7 @@ public class DistilleryPathfinderBlockEntity extends BlockEntity implements Name
 	}
 	
 	public ScreenHandler createMenu(int syncId, PlayerInventory inv, PlayerEntity player){
-		return new DistilleryPathfinderScreen.Handler(syncId, inv, material, fuel, propertyDelegate);
+		return new DistilleryPathfinderScreen.Handler(syncId, inv, inventory, propertyDelegate);
 	}
 	
 	public void markDirty(){

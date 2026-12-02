@@ -45,7 +45,7 @@ public class DistilleryPathfinderBlock extends BlockWithEntity{
 	}
 	
 	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(World _world, BlockState _state, BlockEntityType<T> type){
-		return validateTicker(type, ArcanaRegistry.DISTILLERY_PATHFINDER_BE, (world, pos, state, blockEntity) -> blockEntity.tick(world, pos, state));
+		return validateTicker(type, ArcanaRegistry.DISTILLERY_PATHFINDER_BE, (world, pos, state, blockEntity) -> blockEntity.tick(world, pos));
 	}
 	
 	public BlockRenderType getRenderType(BlockState state){
@@ -65,10 +65,8 @@ public class DistilleryPathfinderBlock extends BlockWithEntity{
 	
 	public void onStateReplaced(BlockState state, World world, BlockPos pos, BlockState newState, boolean moved){
 		if(!state.isOf(newState.getBlock()))
-			if(world.getBlockEntity(pos) instanceof DistilleryPathfinderBlockEntity be){
-				ItemScatterer.spawn(world, pos, be.material);
-				ItemScatterer.spawn(world, pos, be.fuel);
-			}
+			if(world.getBlockEntity(pos) instanceof DistilleryPathfinderBlockEntity be)
+				ItemScatterer.spawn(world, pos, be.inventory);
 		
 		super.onStateReplaced(state, world, pos, newState, moved);
 	}

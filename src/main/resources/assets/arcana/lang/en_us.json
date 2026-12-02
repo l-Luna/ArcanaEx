@@ -1626,7 +1626,7 @@
     "boots_of_the_sailor": {
       "title": "Boots of the Sailor",
       "desc": "These boots are made for swimming",
-      "text": "The Boots of the Sailor inherit the behaviour of the Traveller's, as well as allowing me to walk on water."
+      "text": "The Boots of the Sailor inherit the behaviour of the Traveller's, as well as allowing me to walk on water.\nI can choose to sink into water by sneaking."
     },
 
     "infusion_enchantments": {

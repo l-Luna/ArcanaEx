@@ -1,6 +1,7 @@
 package arcana.screens;
 
 import arcana.ArcanaRegistry;
+import arcana.util.InventoryUtil;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.client.gui.DrawContext;
@@ -68,22 +69,22 @@ public class DistilleryPathfinderScreen extends HandledScreen<DistilleryPathfind
 		private final PropertyDelegate props;
 		
 		public Handler(int syncId, PlayerInventory pInv){
-			this(syncId, pInv, new SimpleInventory(1), new SimpleInventory(1), new ArrayPropertyDelegate(3));
+			this(syncId, pInv, new SimpleInventory(2), new ArrayPropertyDelegate(3));
 		}
 		
-		public Handler(int syncId, PlayerInventory pInv, Inventory material, Inventory fuel, PropertyDelegate props){
+		public Handler(int syncId, PlayerInventory pInv, Inventory inventory, PropertyDelegate props){
 			super(ArcanaRegistry.DISTILLERY_PATHFINDER_SCREEN_HANDLER, syncId);
 			
 			this.props = props;
 			
-			inventory = material;
-			inventory.onOpen(pInv.player);
+			this.inventory = inventory;
+			this.inventory.onOpen(pInv.player);
 			
 			// to-melt slot
-			addSlot(new Slot(material, 0, 56, 17));
+			addSlot(new Slot(inventory, 0, 56, 17));
 			
 			// fuel slot
-			addSlot(new Slot(fuel, 0, 56, 53){
+			addSlot(new Slot(inventory, 1, 56, 53){
 				public boolean canInsert(ItemStack stack){
 					return AbstractFurnaceBlockEntity.canUseAsFuel(stack);
 				}
@@ -113,12 +114,11 @@ public class DistilleryPathfinderScreen extends HandledScreen<DistilleryPathfind
 		}
 		
 		public ItemStack quickMove(PlayerEntity player, int index){
-			// TODO: quick move
-			return ItemStack.EMPTY;
+			return InventoryUtil.quickMove(this, inventory, index);
 		}
 		
 		public boolean canUse(PlayerEntity player){
-			return inventory.canPlayerUse(player);
+			return inventory.canPlayerUse(player) && getProgress() < 12*20;
 		}
 		
 		public void onClosed(PlayerEntity player){

@@ -1,7 +1,7 @@
 {
   "type": "arcana:infusion",
   "central": {
-    "item": "minecraft:leather_boots"
+    "item": "arcana:boots_of_the_traveller"
   },
   "outer_ingredients": [
     {

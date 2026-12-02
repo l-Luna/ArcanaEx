@@ -184,7 +184,7 @@ public class TextFormatter{
 		
 		public void render(DrawContext ctx, int x, int y, float scale){
 			ResearchEntryScreen screen = (ResearchEntryScreen)(MinecraftClient.getInstance().currentScreen);
-			ctx.drawTexture(screen.bg, (int)(x + (getTextWidth() - 86) / 2), y + 2, 29, 184, 86, 3);
+			ctx.drawTexture(screen.bg, (int)(x + (getTextWidth() - 86) / 2), y + 2, 29, 182, 86, 7);
 		}
 		
 		public float getHeight(){

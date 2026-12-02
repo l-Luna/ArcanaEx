@@ -39,6 +39,10 @@
 				{
 					"type": "text",
 					"content": "research.arcana.scribbled_notes"
+				},
+				{
+					"type": "image",
+					"content": "arcana:textures/research/scribbled_notes_diagram.png"
 				}
 			]
 		}

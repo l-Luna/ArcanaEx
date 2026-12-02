@@ -1097,7 +1097,7 @@
     // Research Entries
 
     // Scraps
-    "scribbled_notes": "!",
+    "scribbled_notes": " \n{c}{w}{i}--a world astray, broken off--{r}\n {~sep} \n{c}{w}{i}--a vile array of aspects converging on a form most offputting, and even threatening--{r}\n {~sep} \n{c}{w}{i}--could an apprentice know?--{r}\n {~sep} \n{c}{w}{i}--reunite with the aura in its purest form--{r}",
 
     // Fundamentals Tab: Root Research
     "root": "Arcana",

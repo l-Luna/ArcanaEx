@@ -3,11 +3,11 @@ package arcana.entities.crimson;
 import arcana.ArcanaRegistry;
 import arcana.ArcanaTags;
 import arcana.cca_components.CaArrow;
+import arcana.entities.goal.AnyBowAttackGoal;
 import arcana.items.CrimsonLongbowItem;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.*;
 import net.minecraft.entity.ai.RangedAttackMob;
-import net.minecraft.entity.ai.goal.BowAttackGoal;
 import net.minecraft.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
@@ -32,7 +32,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class CrimsonArcherEntity extends CrimsonEntity implements RangedAttackMob{
 	
-	private final BowAttackGoal<CrimsonArcherEntity> bowAttackGoal = new AnyBowAttackGoal<>(this, 1, 30, 15);
+	private final AnyBowAttackGoal<CrimsonArcherEntity> bowAttackGoal = new AnyBowAttackGoal<>(this, 1, 30, 15);
 	private final MeleeAttackGoal meleeAttackGoal = new MeleeAttackGoal(this, 1.3, false){
 		public void start(){
 			super.start();
@@ -142,80 +142,4 @@ public class CrimsonArcherEntity extends CrimsonEntity implements RangedAttackMo
 	
 	// work with custom bows
 	
-	protected static class AnyBowAttackGoal<T extends HostileEntity & RangedAttackMob> extends BowAttackGoal<T>{
-		
-		private final double speed;
-		
-		public AnyBowAttackGoal(T actor, double speed, int attackInterval, float range){
-			super(actor, speed, attackInterval, range);
-			this.speed = speed;
-		}
-		
-		protected boolean isHoldingBow(){
-			return actor.isHolding(x -> x.getItem() instanceof BowItem);
-		}
-		
-		// copy paste to change the final line
-		
-		public void tick(){
-			LivingEntity target = actor.getTarget();
-			if(target != null){
-				double dist = actor.squaredDistanceTo(target.getX(), target.getY(), target.getZ());
-				boolean canSee = actor.getVisibilityCache().canSee(target);
-				boolean bl2 = targetSeeingTicker > 0;
-				if(canSee != bl2)
-					targetSeeingTicker = 0;
-				
-				if(canSee)
-					++targetSeeingTicker;
-				else
-					--targetSeeingTicker;
-				
-				if(!(dist > squaredRange) && targetSeeingTicker >= 20){
-					actor.getNavigation().stop();
-					++combatTicks;
-				}else{
-					actor.getNavigation().startMovingTo(target, speed);
-					combatTicks = -1;
-				}
-				
-				if(combatTicks >= 20){
-					if(actor.getRandom().nextFloat() < 0.3){
-						movingToLeft = !movingToLeft;
-					}
-					
-					if(actor.getRandom().nextFloat() < 0.3){
-						backward = !backward;
-					}
-					
-					combatTicks = 0;
-				}
-				
-				if(combatTicks > -1){
-					if(dist > squaredRange * 0.75F)
-						backward = false;
-					else if(dist < squaredRange * 0.25F)
-						backward = true;
-					
-					actor.getMoveControl().strafeTo(backward ? -0.5F : 0.5F, movingToLeft ? 0.5F : -0.5F);
-					actor.lookAtEntity(target, 30.0F, 30.0F);
-				}else
-					actor.getLookControl().lookAt(target, 30.0F, 30.0F);
-				
-				if(actor.isUsingItem()){
-					if(!canSee && targetSeeingTicker < -60)
-						actor.clearActiveItem();
-					else if(canSee){
-						int i = actor.getItemUseTime();
-						if(i >= 20){
-							actor.clearActiveItem();
-							actor.shootAt(target, BowItem.getPullProgress(i));
-							cooldown = attackInterval;
-						}
-					}
-				}else if(--cooldown <= 0 && targetSeeingTicker >= -60)
-					actor.setCurrentHand(actor.getMainHandStack().getItem() instanceof BowItem ? Hand.MAIN_HAND : Hand.OFF_HAND);
-			}
-		}
-	}
 }

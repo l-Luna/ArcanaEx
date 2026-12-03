@@ -7,7 +7,6 @@ import net.minecraft.block.BlockState;
 import net.minecraft.item.ItemStack;
 import net.minecraft.loot.context.LootContextParameterSet;
 import net.minecraft.loot.context.LootContextParameters;
-import net.minecraft.loot.context.LootContextTypes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -19,8 +18,7 @@ public class AbstractBlockMixin_Late{
 	
 	@ModifyReturnValue(method = "getDroppedStacks", at = @At("RETURN"))
 	public List<ItemStack> autoDrop(List<ItemStack> original, BlockState state, LootContextParameterSet.Builder builder){
-		LootContextParameterSet ctx = builder.build(LootContextTypes.BLOCK);
-		ItemStack stack = ctx.getOptional(LootContextParameters.TOOL);
-		return stack != null ? LootSwapEffect.applyLootSwaps(original, stack, ctx.getWorld().random) : original;
+		ItemStack stack = builder.getOptional(LootContextParameters.TOOL);
+		return stack != null ? LootSwapEffect.applyLootSwaps(original, stack, builder.getWorld().random) : original;
 	}
 }

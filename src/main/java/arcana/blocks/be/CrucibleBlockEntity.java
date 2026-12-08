@@ -18,6 +18,7 @@ import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.ItemEntity;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
@@ -58,7 +59,16 @@ public class CrucibleBlockEntity extends BlockEntity{
 	public void tick(){
 		if(world != null && !world.isClient()){
 			tickOverflow();
-			if(!isBubbling())
+			boolean wet = hasWater(), bubbling = isBubbling();
+			List<LivingEntity> living = world.getEntitiesByClass(LivingEntity.class, INSIDE.getBoundingBox().offset(pos), __ -> true);
+			if(wet)
+				for(LivingEntity entity : living){
+					entity.extinguish();
+					if(bubbling)
+						entity.damage(world.getDamageSources().hotFloor(), 1);
+				}
+			
+			if(!bubbling)
 				return;
 			
 			List<ItemEntity> items = world.getEntitiesByClass(ItemEntity.class, INSIDE.getBoundingBox().offset(pos), __ -> true);
@@ -165,9 +175,13 @@ public class CrucibleBlockEntity extends BlockEntity{
 	}
 	
 	public boolean isBubbling(){
-		return getWorld().getBlockState(getPos()).get(CrucibleBlock.FULL)
+		return hasWater()
 				&& (world.getBlockState(pos.down()).isIn(ArcanaTags.CRUCIBLE_HEATING_BLOCKS)
 				|| world.getFluidState(pos.down()).isIn(ArcanaTags.CRUCIBLE_HEATING_FLUIDS));
+	}
+	
+	public boolean hasWater(){
+		return getWorld().getBlockState(getPos()).get(CrucibleBlock.FULL);
 	}
 	
 	public void setEmpty(){

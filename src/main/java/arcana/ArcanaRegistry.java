@@ -477,7 +477,7 @@ public final class ArcanaRegistry{
 	);
 	public static final Block SILVERWOOD_SAPLING = new SaplingBlock(SILVERWOOD_SAPLING_GEN, of(Material.PLANT).dropsSelf().renderLayer(CUTOUT).noCollision().ticksRandomly().breakInstantly().sounds(BlockSoundGroup.GRASS));
 	public static final Block SILVERWOOD_LOG = new PillarBlock(of(Material.WOOD).dropsSelf().flammable(5, 5).usesTool(AXE_MINEABLE).strength(2).sounds(BlockSoundGroup.WOOD));
-	public static final Block SILVERWOOD_LEAVES = new LeavesBlock(of(Material.LEAVES).renderLayer(CUTOUT).flammable(30, 60).strength(.2f).ticksRandomly().sounds(BlockSoundGroup.GRASS).nonOpaque().allowsSpawning(Blocks::canSpawnOnLeaves).suffocates(Blocks::never).blockVision(Blocks::never));
+	public static final Block SILVERWOOD_LEAVES = new LeavesBlock(of(Material.LEAVES).renderLayer(CUTOUT).flammable(30, 60).usesTool(HOE_MINEABLE).strength(.2f).ticksRandomly().sounds(BlockSoundGroup.GRASS).nonOpaque().allowsSpawning(Blocks::canSpawnOnLeaves).suffocates(Blocks::never).blockVision(Blocks::never));
 	public static final Block SILVERWOOD_PLANKS = new Block(of(Material.WOOD).dropsSelf().flammable(5, 20).strength(2, 3).sounds(BlockSoundGroup.WOOD));
 	
 	public static final Block SILVERWOOD_WOOD = new PillarBlock(of(Material.WOOD).dropsSelf().flammable(5, 5).usesTool(AXE_MINEABLE).strength(2).sounds(BlockSoundGroup.WOOD));
@@ -505,7 +505,7 @@ public final class ArcanaRegistry{
 	);
 	public static final Block GREATWOOD_SAPLING = new SaplingBlock(GREATWOOD_SAPLING_GEN, of(Material.PLANT).dropsSelf().renderLayer(CUTOUT).noCollision().ticksRandomly().breakInstantly().sounds(BlockSoundGroup.GRASS));
 	public static final Block GREATWOOD_LOG = new PillarBlock(of(Material.WOOD).dropsSelf().flammable(5, 5).usesTool(AXE_MINEABLE).strength(2).sounds(BlockSoundGroup.WOOD));
-	public static final Block GREATWOOD_LEAVES = new LeavesBlock(of(Material.LEAVES).renderLayer(CUTOUT).flammable(30, 60).strength(.2f).ticksRandomly().sounds(BlockSoundGroup.GRASS).nonOpaque().allowsSpawning(Blocks::canSpawnOnLeaves).suffocates(Blocks::never).blockVision(Blocks::never));
+	public static final Block GREATWOOD_LEAVES = new LeavesBlock(of(Material.LEAVES).renderLayer(CUTOUT).flammable(30, 60).usesTool(HOE_MINEABLE).strength(.2f).ticksRandomly().sounds(BlockSoundGroup.GRASS).nonOpaque().allowsSpawning(Blocks::canSpawnOnLeaves).suffocates(Blocks::never).blockVision(Blocks::never));
 	public static final Block GREATWOOD_PLANKS = new Block(of(Material.WOOD).dropsSelf().flammable(5, 20).strength(2, 3).sounds(BlockSoundGroup.WOOD));
 	
 	public static final Block GREATWOOD_WOOD = new PillarBlock(of(Material.WOOD).dropsSelf().flammable(5, 5).usesTool(AXE_MINEABLE).strength(2).sounds(BlockSoundGroup.WOOD));

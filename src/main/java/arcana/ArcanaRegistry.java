@@ -531,7 +531,7 @@ public final class ArcanaRegistry{
 	public static final Block BALANCED_CRYSTAL = new Block(of(Material.AMETHYST, MapColor.WHITE).dropsSelf().usesTool(PICKAXE_MINEABLE).sounds(BlockSoundGroup.AMETHYST_CLUSTER).strength(0.9f).luminance(3));
 	public static final Block BALANCED_CRYSTAL_PILLAR = new CrystalPillarBlock(of(Material.AMETHYST, MapColor.WHITE).usesTool(PICKAXE_MINEABLE).sounds(BlockSoundGroup.AMETHYST_CLUSTER).strength(0.9f).luminance(3));
 	public static final Block CRYSTAL_EMBEDDED_ROCK = new ConnectingPillarBlock(of(Material.AMETHYST, MapColor.STONE_GRAY).requiresTool(PICKAXE_MINEABLE).renderLayer(CUTOUT).sounds(BlockSoundGroup.GILDED_BLACKSTONE).strength(2, 3).luminance(4));
-	public static final Block NORITE = new Block(of(Material.AMETHYST, MapColor.STONE_GRAY).dropsSelf().requiresTool(PICKAXE_MINEABLE).renderLayer(CUTOUT).sounds(BlockSoundGroup.GILDED_BLACKSTONE).strength(2, 3).luminance(1));
+	public static final Block NORITE = new Block(of(Material.AMETHYST, MapColor.STONE_GRAY).dropsSelf().requiresTool(PICKAXE_MINEABLE).renderLayer(CUTOUT).sounds(BlockSoundGroup.GILDED_BLACKSTONE).strength(2, 3));
 	public static final Block EXPOSED_NORITE = new Block(of(Material.AMETHYST, MapColor.STONE_GRAY).dropsSelf().requiresTool(PICKAXE_MINEABLE).renderLayer(CUTOUT).sounds(BlockSoundGroup.GILDED_BLACKSTONE).strength(2, 3).luminance(13));
 	
 	public static final Block TAINTWOOD_LOG = new PillarBlock(of(Material.WOOD).dropsSelf().flammable(5, 5).usesTool(AXE_MINEABLE).group(Tab.TAINTED).strength(1.2f).sounds(BlockSoundGroup.FUNGUS));

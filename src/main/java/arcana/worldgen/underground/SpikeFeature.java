@@ -56,7 +56,8 @@ public class SpikeFeature extends Feature<SpikeFeature.Config>{
 				origin = origin.up(10 + rng.nextInt(30));
 			
 			for(int y = 0; y < height; y++){
-				float rad = (1 - (float)y / height) * absRad;
+				float frac = (float)y / height;
+				float rad = (1 - frac) * (1 - frac) * absRad;
 				int radI = MathHelper.ceil(rad);
 				
 				for(int xOff = -radI; xOff <= radI; xOff++){

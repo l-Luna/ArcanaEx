@@ -74,7 +74,7 @@ public final class Researcher implements Component, AutoSyncedComponent{
 		return stages.getOrDefault(entry.id(), 0);
 	}
 	
-	public boolean isPuzzleComplete(Puzzle puzzle){
+	public boolean isPuzzleComplete(Puzzle<?, ?> puzzle){
 		return completedPuzzles.contains(puzzle.id());
 	}
 	
@@ -165,7 +165,7 @@ public final class Researcher implements Component, AutoSyncedComponent{
 		});
 	}
 	
-	public void completePuzzle(Puzzle puzzle){
+	public void completePuzzle(Puzzle<?, ?> puzzle){
 		completedPuzzles.add(puzzle.id());
 	}
 	
@@ -231,7 +231,7 @@ public final class Researcher implements Component, AutoSyncedComponent{
 		stages.remove(entry.id());
 	}
 	
-	public void uncompletePuzzle(Puzzle puzzle){
+	public void uncompletePuzzle(Puzzle<?, ?> puzzle){
 		completedPuzzles.remove(puzzle.id());
 	}
 	

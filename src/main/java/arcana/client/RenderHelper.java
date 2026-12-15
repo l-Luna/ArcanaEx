@@ -316,4 +316,31 @@ public class RenderHelper{
 		if(built != null)
 			BufferRenderer.drawWithGlobalProgram(built);
 	}
+	
+	// UI utils
+	
+	public static boolean within(int mouseX, int mouseY, int x, int y, int size){
+		return within(mouseX, mouseY, x, y, size, size);
+	}
+	
+	public static boolean within(int mouseX, int mouseY, int x, int y, int width, int height){
+		return mouseX >= x && mouseX < x + width && mouseY >= y && mouseY < y + height;
+	}
+	
+	public static void highlight(DrawContext ctx, int x, int y, int size){
+		highlight(ctx, x, y, size, size);
+	}
+	
+	public static void highlight(DrawContext ctx, int x, int y, int width, int height){
+		ctx.fill(x, y, x + width, y + height, 0x44FFFFFF);
+	}
+	
+	public static void highlightWithin(DrawContext ctx, int mouseX, int mouseY, int x, int y, int size){
+		highlightWithin(ctx, mouseX, mouseY, x, y, size, size);
+	}
+	
+	public static void highlightWithin(DrawContext ctx, int mouseX, int mouseY, int x, int y, int width, int height){
+		if(within(mouseX, mouseY, x, y, width, height))
+			highlight(ctx, x, y, width, height);
+	}
 }

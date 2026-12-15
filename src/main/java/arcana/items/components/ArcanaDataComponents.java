@@ -3,6 +3,7 @@ package arcana.items.components;
 import arcana.ArcanaRegistry;
 import arcana.aspects.AspectMap;
 import arcana.aspects.AspectStack;
+import arcana.research.puzzles.Chemistry;
 import arcana.util.ArrayInventory;
 import arcana.util.CodecUtil;
 import arcana.world.NodeType;
@@ -51,6 +52,10 @@ public class ArcanaDataComponents{
 	
 	public static final ComponentType<WandDataComponent> WAND_DATA = create(WandDataComponent.CODEC);
 	
+	// research puzzles (stored on notes)
+	public static final ComponentType<Chemistry.Progress> CHEMISTRY_PROGRESS = create(Chemistry.Progress.CODEC);
+	
+	// attachments
 	public static final AttachmentType<FollowMeTargetComponent> FOLLOW_ME_TARGET = AttachmentRegistry.create(arcId("follow_me_target"), b -> b
 			.persistent(FollowMeTargetComponent.CODEC)
 			.syncWith(FollowMeTargetComponent.PACKET_CODEC, AttachmentSyncPredicate.targetOnly()));
@@ -73,6 +78,8 @@ public class ArcanaDataComponents{
 		register("research_note_puzzle_id", RESEARCH_NOTE_PUZZLE_ID);
 		register("research_note_puzzle_data", RESEARCH_NOTE_PUZZLE_DATA);
 		register("wand_data", WAND_DATA);
+		
+		register("puzzle/chemistry", CHEMISTRY_PROGRESS);
 	}
 	
 	private static <T> ComponentType<T> create(Codec<T> codec){

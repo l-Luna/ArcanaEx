@@ -107,7 +107,7 @@ public final class ResearchCommand{
 	private static int performGivePuzzle(CommandContext<ServerCommandSource> context) throws CommandSyntaxException{
 		var player = EntityArgumentType.getPlayer(context, "player");
 		Researcher researcher = Researcher.from(player);
-		Puzzle puzzle = Research.getPuzzle(IdentifierArgumentType.getIdentifier(context, "puzzle"));
+		Puzzle<?, ?> puzzle = Research.getPuzzle(IdentifierArgumentType.getIdentifier(context, "puzzle"));
 		boolean had = researcher.isPuzzleComplete(puzzle);
 		researcher.completePuzzle(puzzle);
 		researcher.doSync();
@@ -149,7 +149,7 @@ public final class ResearchCommand{
 	private static int performTakePuzzle(CommandContext<ServerCommandSource> context) throws CommandSyntaxException{
 		var player = EntityArgumentType.getPlayer(context, "player");
 		Researcher researcher = Researcher.from(player);
-		Puzzle puzzle = Research.getPuzzle(IdentifierArgumentType.getIdentifier(context, "puzzle"));
+		Puzzle<?, ?> puzzle = Research.getPuzzle(IdentifierArgumentType.getIdentifier(context, "puzzle"));
 		boolean had = researcher.isPuzzleComplete(puzzle);
 		researcher.uncompletePuzzle(puzzle);
 		researcher.doSync();

@@ -1,5 +1,6 @@
 package arcana.aspects;
 
+import arcana.Arcana;
 import com.mojang.serialization.Codec;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.PacketCodec;
@@ -12,7 +13,7 @@ import org.jetbrains.annotations.NotNull;
 
 public record Aspect(Identifier id, Aspect left, Aspect right, int colour) implements Comparable<Aspect>{
 
-	public static final Codec<Aspect> CODEC = Identifier.CODEC.xmap(Aspects::byName, Aspect::id);
+	public static final Codec<Aspect> CODEC = Arcana.ARCANA_IDENTIFIER.xmap(Aspects::byName, Aspect::id);
 	
 	// TODO: cache aspect indices?
 	public static final PacketCodec<ByteBuf, Aspect> PACKET_CODEC = PacketCodecs.indexed(Aspects.orderedAspects::get, Aspects.orderedAspects::indexOf);
@@ -33,7 +34,13 @@ public record Aspect(Identifier id, Aspect left, Aspect right, int colour) imple
 		return new AspectStack(this, amount);
 	}
 	
-	// child of, related to...
+	public boolean childOf(Aspect other){
+		return left == other || right == other;
+	}
+	
+	public boolean relatedTo(Aspect other){
+		return childOf(other) || other.childOf(this);
+	}
 	
 	public boolean equals(Object obj){
 		return obj instanceof Aspect other && other.id().equals(id());

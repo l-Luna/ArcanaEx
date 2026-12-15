@@ -5,6 +5,7 @@ import arcana.client.research.RequirementRenderer;
 import arcana.research.requirements.PuzzlesCompletedRequirement;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
 import net.minecraft.util.Identifier;
 
 import java.util.List;
@@ -23,7 +24,7 @@ public class PuzzlesCompletedRequirementRenderer implements RequirementRenderer<
 		int done = Researcher.from(client().player).getCompletedVisiblePuzzleCount();
 		return List.of(
 				Text.translatable("research.requirement.arcana.puzzles_completed", requirement.getAmount()),
-				Text.translatable("research.requirement.arcana.puzzles_completed.progress", done, requirement.getAmount())
+				Text.translatable("research.requirement.arcana.puzzles_completed.progress", done, requirement.getAmount()).formatted(Formatting.GRAY)
 		);
 	}
 }

@@ -5,6 +5,7 @@ import arcana.research.requirements.ItemRequirement;
 import arcana.research.requirements.ItemTagRequirement;
 import com.google.gson.*;
 import com.mojang.logging.LogUtils;
+import com.mojang.serialization.JsonOps;
 import net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener;
 import net.minecraft.item.Item;
 import net.minecraft.registry.Registries;
@@ -181,7 +182,7 @@ public final class ResearchLoader extends JsonDataLoader implements Identifiable
 			if(!puzzleElement.isJsonObject())
 				logger.warn("Non-object found in \"puzzles\" array in research file \"{}\", ignoring", file);
 			else{
-				Puzzle puzzle = Puzzle.makePuzzle(puzzleElement.getAsJsonObject());
+				Puzzle<?, ?> puzzle = Puzzle.TYPE_CODEC.decode(JsonOps.INSTANCE, puzzleElement).getOrThrow().getFirst();
 				Research.puzzles.put(puzzle.id(), puzzle);
 			}
 		}

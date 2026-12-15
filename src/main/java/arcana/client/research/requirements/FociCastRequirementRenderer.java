@@ -5,6 +5,7 @@ import arcana.client.research.RequirementRenderer;
 import arcana.research.requirements.FociCastRequirement;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
 import net.minecraft.util.Identifier;
 
 import java.util.List;
@@ -23,7 +24,7 @@ public class FociCastRequirementRenderer implements RequirementRenderer<FociCast
 		int done = Researcher.from(client().player).getCastFociCount();
 		return List.of(
 				Text.translatable("research.requirement.arcana.foci_cast", requirement.getAmount()),
-				Text.translatable("research.requirement.arcana.foci_cast.progress", done, requirement.getAmount())
+				Text.translatable("research.requirement.arcana.foci_cast.progress", done, requirement.getAmount()).formatted(Formatting.GRAY)
 		);
 	}
 }

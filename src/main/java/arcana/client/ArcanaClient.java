@@ -13,7 +13,6 @@ import arcana.client.entity.*;
 import arcana.client.particles.*;
 import arcana.client.renderers.*;
 import arcana.client.research.EntrySectionRenderer;
-import arcana.client.research.PuzzleRenderer;
 import arcana.client.research.RequirementRenderer;
 import arcana.client.research.sections.TextSectionRenderer;
 import arcana.client.tooltip.ItemAspectsTooltipComponent;
@@ -244,7 +243,6 @@ public final class ArcanaClient implements ClientModInitializer{
 		
 		EntrySectionRenderer.setup();
 		RequirementRenderer.setup();
-		PuzzleRenderer.setup();
 		
 		ParticleFactoryRegistry.getInstance().register(ArcanaRegistry.TAINT_BUBBLE, spr -> new SimpleSpriteParticle.Factory(spr, 0.02f, 0).lifetime(50).scale(2).randomAngle());
 		ParticleFactoryRegistry.getInstance().register(ArcanaRegistry.FLAME, spr -> new SimpleSpriteParticle.Factory(spr, 0, 0.06f));

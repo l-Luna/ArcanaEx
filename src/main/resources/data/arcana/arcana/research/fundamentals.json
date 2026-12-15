@@ -788,52 +788,48 @@
     {
       "key": "arcana:chemistry_intro_puzzle",
       "type": "chemistry",
-      "nodes": [
-        "arcana:entropy",
-        "arcana:order",
-        "arcana:water",
-        "arcana:fire",
-        "arcana:air",
-        "arcana:earth"
-      ]
+      "nodes": {
+        "3,0": "arcana:entropy",
+        "3,-3": "arcana:order",
+        "0,-3": "arcana:water",
+        "-3,0": "arcana:fire",
+        "-3,3": "arcana:air",
+        "0,3": "arcana:earth"
+      }
     },
     {
       "key": "arcana:flux_build_research",
-      "type": "fieldwork",
-      "desc": "puzzle.arcana.fieldwork.flux_build"
+      "type": "fieldwork"
     },
     {
       "key": "arcana:node_channelling",
       "type": "chemistry",
-      "desc": "puzzle.arcana.chemistry.node_channelling",
-      "nodes": [
-        "arcana:aura",
-        "arcana:magic",
-        "arcana:metal"
-      ]
+      "nodes": {
+        "3,0": "arcana:aura",
+        "0,-3": "arcana:magic",
+        "-3,3": "arcana:metal"
+      }
     },
     {
       "key": "arcana:node_channelling_2",
       "type": "chemistry",
-      "desc": "puzzle.arcana.chemistry.node_channelling_2",
-      "nodes": [
-        "arcana:aura",
-        "arcana:metal",
-        "arcana:flesh",
-        "arcana:magic",
-        "arcana:slime",
-        "arcana:crystal"
-      ]
+      "nodes": {
+        "3,0": "aura",
+        "3,-3": "metal",
+        "0,-3": "flesh",
+        "-3,0": "magic",
+        "-3,3": "slime",
+        "0,3": "crystal"
+      }
     },
     {
       "key": "arcana:auromancy_intro",
       "type": "chemistry",
-      "desc": "puzzle.arcana.chemistry.auromancy_intro",
-      "nodes": [
-        "arcana:aura",
-        "arcana:greed",
-        "arcana:plant"
-      ]
+      "nodes": {
+        "3,0": "aura",
+        "0,-3": "greed",
+        "-3,3": "plant"
+      }
     },
     {
       "key": "arcana:greatwood_trees",
@@ -874,45 +870,42 @@
     {
       "key": "arcana:crystal_farmer",
       "type": "chemistry",
-      "desc": "puzzle.arcana.chemistry.crystal_farmer",
-      "nodes": [
-        "air",
-        "fire",
-        "aura",
-        "water",
-        "earth",
-        "crystal",
-        "order",
-        "entropy",
-        "magic"
-      ]
+      "nodes": {
+        "3,0": "air",
+        "1,2": "fire",
+        "-1,3": "aura",
+        "-3,3": "water",
+        "-3,1": "earth",
+        "-2,-1": "crystal",
+        "0,-3": "order",
+        "2,-3": "entropy",
+        "3,-2": "magic"
+      }
     },
     {
       "key": "arcana:aura_crystallization",
       "type": "chemistry",
-      "desc": "puzzle.arcana.chemistry.aura_crystallization",
-      "nodes": [
-        "sloth",
-        "aura",
-        "envy",
-        "magic",
-        "greed",
-        "aura",
-        "senses",
-        "mind",
-        "crystal"
-      ]
+      "nodes": {
+        "3,0":  "sloth",
+        "1,2":  "aura",
+        "-1,3": "envy",
+        "-3,3": "magic",
+        "-3,1": "greed",
+        "-2,-1": "aura",
+        "0,-3": "senses",
+        "2,-3": "mind",
+        "3,-2": "crystal"
+      }
     },
     {
       "key": "arcana:flux_meter",
       "type": "chemistry",
-      "desc": "puzzle.arcana.chemistry.flux_meter",
       "size": 3,
-      "nodes": [
-        "taint",
-        "tool",
-        "senses"
-      ]
+      "nodes": {
+        "2,0": "taint",
+        "0,-2": "tool",
+        "-2,2": "senses"
+      }
     }
   ]
 }

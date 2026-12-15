@@ -9,7 +9,6 @@ import arcana.research.Research;
 import arcana.research.puzzles.Fieldwork;
 import arcana.research.requirements.PuzzleRequirement;
 import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.resource.language.I18n;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.text.MutableText;
 import net.minecraft.text.Text;
@@ -27,14 +26,14 @@ public class PuzzleRequirementRenderer implements RequirementRenderer<PuzzleRequ
 	public static final Identifier RESEARCH_NOTE_TEX = arcId("textures/gui/research/research_note.png");
 	
 	public void render(DrawContext ctx, int x, int y, PuzzleRequirement requirement, int time, float delta){
-		Puzzle puzzle = Research.getPuzzle(requirement.getPuzzleId());
+		Puzzle<?, ?> puzzle = Research.getPuzzle(requirement.getPuzzleId());
 		ctx.drawTexture(puzzle instanceof Fieldwork ? FIELDWORK_TEX : RESEARCH_NOTE_TEX, x, y, 101, 0, 0, 16, 16, 16, 16);
 	}
 	
 	public List<? extends Text> tooltip(PuzzleRequirement requirement, int time){
 		PlayerEntity player = client().player;
-		var researcher = Researcher.from(player);
-		Puzzle puzzle = Research.getPuzzle(requirement.getPuzzleId());
+		Researcher researcher = Researcher.from(player);
+		Puzzle<?, ?> puzzle = Research.getPuzzle(requirement.getPuzzleId());
 		// if research in general hasn't been unlocked & this isn't the tutorial puzzle or fieldwork, don't offer doing research
 		if(!(researcher.isEntryComplete(Research.getEntry(BuiltinResearch.researchTutorialEntry))
 				|| puzzle.id().equals(BuiltinResearch.researchTutorialPuzzle)
@@ -55,14 +54,7 @@ public class PuzzleRequirementRenderer implements RequirementRenderer<PuzzleRequ
 		return ret;
 	}
 	
-	public static List<MutableText> tooltipForPuzzle(Puzzle puzzle){
-		List<MutableText> ret = new ArrayList<>(3);
-		if(I18n.hasTranslation(puzzle.desc()))
-			ret.add(Text.translatable(puzzle.desc()));
-		else{
-			var t = puzzle.type();
-			ret.add(Text.translatable("puzzle." + t.getNamespace() + "." + t.getPath().replace("/", ".")));
-		}
-		return ret;
+	public static List<MutableText> tooltipForPuzzle(Puzzle<?, ?> puzzle){
+		return new ArrayList<>(List.of(Text.translatable(puzzle.id().toTranslationKey("puzzle"))));
 	}
 }

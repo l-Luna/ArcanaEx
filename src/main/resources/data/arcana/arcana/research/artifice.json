@@ -284,71 +284,65 @@
     {
       "key": "arcana:paving_stone_of_travel",
       "type": "chemistry",
-      "desc": "puzzle.arcana.chemistry.paving_stones.travel",
-      "nodes": [
-        "movement",
-        "earth",
-        "journey",
-        "air",
-        "journey",
-        "water"
-      ]
+      "nodes": {
+        "3,0": "movement",
+        "3,-3": "earth",
+        "0,-3": "journey",
+        "-3,0": "air",
+        "-3,3": "journey",
+        "0,3": "water"
+      }
     },
     {
       "key": "arcana:paving_stone_of_warding",
       "type": "chemistry",
-      "desc": "puzzle.arcana.chemistry.paving_stones.warding",
-      "nodes": [
-        "armour",
-        "earth",
-        "weapon",
-        "order",
-        "senses",
-        "undead"
-      ]
+      "nodes": {
+        "3,0": "armour",
+        "3,-3": "earth",
+        "0,-3": "weapon",
+        "-3,0": "order",
+        "-3,3": "senses",
+        "0,3": "undead"
+      }
     },
     {
       "key": "arcana:monocle_of_revealing",
       "type": "chemistry",
-      "desc": "puzzle.arcana.chemistry.monocle_of_revealing",
-      "nodes": [
-        "crystal",
-        "aura",
-        "tool"
-      ]
+      "size": 3,
+      "nodes": {
+        "1,0": "crystal",
+        "0,-1": "aura",
+        "-1,1": "tool"
+      }
     },
     {
       "key": "arcana:arcane_levitator",
       "type": "chemistry",
-      "desc": "puzzle.arcana.chemistry.arcane_levitator",
-      "nodes": [
-        "movement",
-        "journey",
-        "aura"
-      ]
+      "nodes": {
+        "3,0": "movement",
+        "0,-3": "journey",
+        "-3,3": "aura"
+      }
     },
     {
       "key": "arcana:highest_reach",
-      "type": "fieldwork",
-      "desc": "puzzle.arcana.fieldwork.highest_reach"
+      "type": "fieldwork"
     },
     {
       "key": "arcana:lowest_depths",
-      "type": "fieldwork",
-      "desc": "puzzle.arcana.fieldwork.lowest_depths"
+      "type": "fieldwork"
     },
     {
       "key": "arcana:mystic_mist",
       "type": "chemistry",
-      "desc": "puzzle.arcana.chemistry.mystic_mist",
-      "nodes": [
-        "machine",
-        "magic",
-        "ice",
-        "sloth",
-        "fire",
-        "crystal"
-      ]
+      "nodes": {
+        "3,0": "machine",
+        "3,-3": "magic",
+        "0,-3": "ice",
+        "-3,0": "sloth",
+        "-3,3": "fire",
+        "0,3": "crystal"
+      }
     }
   ]
 }

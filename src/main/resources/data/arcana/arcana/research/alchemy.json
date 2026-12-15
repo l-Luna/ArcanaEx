@@ -856,204 +856,184 @@
     {
       "key": "arcana:arcanium",
       "type": "chemistry",
-      "desc": "puzzle.arcana.chemistry.arcanium",
-      "nodes": [
-        "metal",
-        "magic",
-        "tool",
-        "magic",
-        "greed",
-        "magic"
-      ]
+      "nodes": {
+        "3,0": "metal",
+        "3,-3": "magic",
+        "0,-3": "tool",
+        "-3,0": "magic",
+        "-3,3": "greed",
+        "0,3": "magic"
+      }
     },
     {
       "key": "arcana:copper_transmutation",
       "type": "chemistry",
-      "desc": "puzzle.arcana.chemistry.transmutation.copper",
-      "nodes": [
-        "metal",
-        "tool",
-        "exchange"
-      ]
+      "nodes": {
+        "3,0": "metal",
+        "0,-3": "tool",
+        "-3,3": "exchange"
+      }
     },
     {
       "key": "arcana:gold_transmutation",
       "type": "chemistry",
-      "desc": "puzzle.arcana.chemistry.transmutation.gold",
-      "nodes": [
-        "tool",
-        "greed",
-        "exchange"
-      ]
+      "nodes": {
+        "3,0": "tool",
+        "0,-3": "greed",
+        "-3,3": "exchange"
+      }
     },
     {
       "key": "arcana:iron_transmutation",
       "type": "chemistry",
-      "desc": "puzzle.arcana.chemistry.transmutation.iron",
-      "nodes": [
-        "greed",
-        "metal",
-        "exchange"
-      ]
+      "nodes": {
+        "3,0": "greed",
+        "0,-3": "metal",
+        "-3,3": "exchange"
+      }
     },
     {
       "key": "arcana:iron_purification",
       "type": "chemistry",
-      "desc": "puzzle.arcana.chemistry.purification.iron",
-      "nodes": [
-        "metal",
-        "earth",
-        "earth",
-        "earth",
-        "earth",
-        "earth",
-        "earth",
-        "earth",
-        "earth"
-      ]
+      "nodes": {
+        "0,0": "earth",
+        "-1,1": "earth",
+        "0,1": "earth",
+        "0,-1": "earth",
+        "1,-1": "earth",
+        "3,0": "metal",
+        "-3,0": "metal"
+      }
     },
     {
       "key": "arcana:other_purification",
       "type": "chemistry",
-      "desc": "puzzle.arcana.chemistry.purification.other",
-      "nodes": [
-        "earth",
-        "earth",
-        "greed",
-        "earth",
-        "earth",
-        "tool"
-      ]
+      "nodes": {
+        "3,0": "earth",
+        "3,-3": "earth",
+        "0,-3": "greed",
+        "-3,0": "earth",
+        "-3,3": "earth",
+        "0,3": "tool"
+      }
     },
     {
       "key": "arcana:alumentum",
       "type": "chemistry",
-      "desc": "puzzle.arcana.chemistry.alumentum",
-      "nodes": [
-        "fire",
-        "energy",
-        "weapon"
-      ]
+      "nodes": {
+        "3,0": "fire",
+        "0,-3": "energy",
+        "-3,3": "weapon"
+      }
     },
     {
       "key": "arcana:hedge_alchemy",
       "type": "chemistry",
-      "desc": "puzzle.arcana.chemistry.hedge_alchemy",
-      "nodes": [
-        "exchange",
-        "light",
-        "fire",
-        "ice",
-        "flesh",
-        "undead"
-      ]
+      "nodes": {
+        "3,0": "exchange",
+        "3,-3": "light",
+        "0,-3": "fire",
+        "-3,0": "ice",
+        "-3,3": "flesh",
+        "0,3": "undead"
+      }
     },
     {
       "key": "arcana:taint_in_a_bottle",
       "type": "chemistry",
-      "desc": "puzzle.arcana.chemistry.taint_in_a_bottle",
       "size": 3,
-      "nodes": [
-        "taint",
-        "armour",
-        "ice"
-      ]
+      "nodes": {
+        "2,0": "taint",
+        "0,-2": "armour",
+        "-2,2": "ice"
+      }
     },
     {
       "key": "arcana:automated_alchemy",
       "type": "chemistry",
-      "desc": "puzzle.arcana.chemistry.automated_alchemy",
-      "nodes": [
-        "machine",
-        "mind",
-        "order",
-        "tool",
-        "magic",
-        "entropy"
-      ]
+      "nodes": {
+        "3,0": "machine",
+        "3,-3": "mind",
+        "0,-3": "order",
+        "-3,0": "tool",
+        "-3,3": "magic",
+        "0,3": "entropy"
+      }
     },
     {
       "key": "arcana:hardened_glass",
       "type": "chemistry",
-      "desc": "puzzle.arcana.chemistry.alchemical_glass.hardened_glass",
-      "nodes": [
-        "crystal",
-        "armour",
-        "mining"
-      ]
+      "nodes": {
+        "3,0": "crystal",
+        "0,-3": "armour",
+        "-3,3": "mining"
+      }
     },
     {
       "key": "arcana:luminiferous_glass",
       "type": "chemistry",
-      "desc": "puzzle.arcana.chemistry.alchemical_glass.luminiferous_glass",
-      "nodes": [
-        "crystal",
-        "light",
-        "ice",
-        "magic",
-        "crystal",
-        "light"
-      ]
+      "nodes": {
+        "3,0": "crystal",
+        "3,-3": "light",
+        "0,-3": "ice",
+        "-3,0": "magic",
+        "-3,3": "crystal",
+        "0,3": "light"
+      }
     },
     {
       "key": "arcana:static_glass",
       "type": "chemistry",
-      "desc": "puzzle.arcana.chemistry.alchemical_glass.static_glass",
-      "nodes": [
-        "crystal",
-        "void",
-        "journey"
-      ]
+      "nodes": {
+        "3,0": "crystal",
+        "0,-3": "void",
+        "-3,3": "journey"
+      }
     },
     {
       "key": "arcana:distillery_pathfinder",
-      "type": "fieldwork",
-      "desc": "puzzle.arcana.fieldwork.distillery_pathfinder"
+      "type": "fieldwork"
     },
     {
       "key": "arcana:essentia_distillation",
       "type": "chemistry",
-      "desc": "puzzle.arcana.chemistry.essentia_distillation",
-      "nodes": [
-        "magic",
-        "taint",
-        "energy",
-        "magic",
-        "greed",
-        "armour"
-      ]
+      "nodes": {
+        "3,0": "magic",
+        "3,-3": "taint",
+        "0,-3": "energy",
+        "-3,0": "magic",
+        "-3,3": "greed",
+        "0,3": "armour"
+      }
     },
     {
       "key": "arcana:crystal_curator",
       "type": "chemistry",
-      "desc": "puzzle.arcana.chemistry.crystal_curator",
-      "nodes": [
-        "crystal",
-        "magic",
-        "crystal",
-        "aura",
-        "crystal",
-        "sloth"
-      ]
+      "nodes": {
+        "3,0": "crystal",
+        "3,-3": "magic",
+        "0,-3": "crystal",
+        "-3,0": "aura",
+        "-3,3": "crystal",
+        "0,3": "sloth"
+      }
     },
     {
       "key": "arcana:essentia_logistics",
       "type": "chemistry",
-      "desc": "puzzle.arcana.chemistry.essentia_logistics",
-      "nodes": [
-        "machine",
-        "sloth"
-      ]
+      "nodes": {
+        "3,0": "machine",
+        "-3,0": "sloth"
+      }
     },
     {
       "key": "arcana:substrate_synthesis",
       "type": "chemistry",
-      "desc": "puzzle.arcana.chemistry.substrate_synthesis",
       "size": 2,
-      "nodes": [
-        "slime",
-        "magic"
-      ]
+      "nodes": {
+        "1,0": "slime",
+        "-1,0": "magic"
+      }
     }
   ]
 }

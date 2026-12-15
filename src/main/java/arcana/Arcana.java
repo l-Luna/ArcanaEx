@@ -35,6 +35,7 @@ import arcana.world.zones.density.InfestationDensityProvider;
 import arcana.world.zones.density.NodeProximityDensityProvider;
 import arcana.worldgen.ArcanaFeatures;
 import arcana.worldgen.ArcanaOverworldBiomes;
+import com.mojang.serialization.Codec;
 import com.unascribed.lib39.dessicant.api.DessicantControl;
 import dev.emi.trinkets.api.event.TrinketDropCallback;
 import net.fabricmc.api.ModInitializer;
@@ -61,6 +62,8 @@ public final class Arcana implements ModInitializer{
 	public static final String MODID = "arcana";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MODID);
 	public static final ArcanaConfig CONFIG = ArcanaConfig.createToml(FabricLoader.getInstance().getConfigDir(), "", MODID, ArcanaConfig.class);
+	
+	public static final Codec<Identifier> ARCANA_IDENTIFIER = Codec.stringResolver(Identifier::toString, Arcana::maybeArcId);
 	
 	@Override
 	public void onInitialize(){

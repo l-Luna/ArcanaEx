@@ -123,7 +123,7 @@ public class ArcanaDocsProvider{
 		RequirementRenderer<Req> renderer = RequirementRenderer.get(requirement);
 		where.append("<div class=\"requirement-block\">");
 		if(requirement instanceof PuzzleRequirement pr){
-			Puzzle p = Research.getPuzzle(pr.getPuzzleId());
+			Puzzle<?, ?> p = Research.getPuzzle(pr.getPuzzleId());
 			if(p instanceof Fieldwork)
 				where.append("<img class=\"requirement-icon\" src=\"icons/fieldwork.png\" alt=\"fieldwork icon\" />");
 			else

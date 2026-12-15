@@ -1,5 +1,7 @@
 package arcana.research;
 
+import arcana.research.puzzles.Chemistry;
+import arcana.research.puzzles.Fieldwork;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.Pair;
 
@@ -10,12 +12,13 @@ import java.util.stream.Stream;
 public final class Research{
 	
 	public static final Map<Identifier, Book> books = new LinkedHashMap<>();
-	public static final Map<Identifier, Puzzle> puzzles = new LinkedHashMap<>();
+	public static final Map<Identifier, Puzzle<?, ?>> puzzles = new LinkedHashMap<>();
 	
 	public static void setup(){
 		EntrySection.setup();
 		Requirement.setup();
-		Puzzle.setup();
+		Puzzle.TYPES.put("chemistry", Chemistry.CODEC);
+		Puzzle.TYPES.put("fieldwork", Fieldwork.CODEC);
 	}
 	
 	public static Book getBook(Identifier book){
@@ -34,7 +37,7 @@ public final class Research{
 		return streamAddenda().filter(x -> x.id().equals(entry)).findFirst().orElse(null);
 	}
 	
-	public static Puzzle getPuzzle(Identifier puzzle){
+	public static Puzzle<?, ?> getPuzzle(Identifier puzzle){
 		return puzzles.get(puzzle);
 	}
 	
@@ -54,7 +57,7 @@ public final class Research{
 		return streamEntries().flatMap(x -> x.addenda().stream());
 	}
 	
-	public static Stream<Puzzle> streamPuzzles(){
+	public static Stream<Puzzle<?, ?>> streamPuzzles(){
 		return puzzles.values().stream();
 	}
 	
@@ -62,6 +65,6 @@ public final class Research{
 		return streamEntries()
 				.map(x -> new Pair<>(x, x.parents().stream().filter(p -> p.id().equals(parent.id())).toList()))
 				.filter(x -> !x.getRight().isEmpty())
-				.map(x -> new Pair<>(x.getLeft(), x.getRight().get(0)));
+				.map(x -> new Pair<>(x.getLeft(), x.getRight().getFirst()));
 	}
 }

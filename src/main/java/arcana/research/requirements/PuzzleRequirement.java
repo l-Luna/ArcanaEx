@@ -42,7 +42,7 @@ public class PuzzleRequirement extends Requirement{
 	public boolean onClick(Entry entry, PlayerEntity player){
 		// don't try to *strictly* forbid getting notes in edge cases, those aren't cheating or anything
 		// (otherwise these would be in PkGetNote)
-		Puzzle puzzle = Research.getPuzzle(puzzleId);
+		Puzzle<?, ?> puzzle = Research.getPuzzle(puzzleId);
 		Researcher researcher = Researcher.from(player);
 		if(!(puzzle instanceof Fieldwork)
 				&& PkGetNote.canGetNote(player)
@@ -64,7 +64,7 @@ public class PuzzleRequirement extends Requirement{
 		return NbtUtil.from(Map.of("puzzle", puzzleId));
 	}
 	
-	public static boolean alreadyHasNote(Puzzle puzzle, PlayerEntity player){
+	public static boolean alreadyHasNote(Puzzle<?, ?> puzzle, PlayerEntity player){
 		for(int i = 0; i < player.getInventory().size(); i++){
 			ItemStack stack = player.getInventory().getStack(i);
 			if(stack.isOf(ArcanaRegistry.RESEARCH_NOTES) && Objects.equals(stack.get(ArcanaDataComponents.RESEARCH_NOTE_PUZZLE_ID), puzzle.id()))

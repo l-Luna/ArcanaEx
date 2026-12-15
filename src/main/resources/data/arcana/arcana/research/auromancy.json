@@ -640,97 +640,88 @@
     {
       "key": "arcana:copper_wand_caps",
       "type": "chemistry",
-      "desc": "puzzle.arcana.chemistry.copper_wand_caps",
-      "nodes": [
-        "tool",
-        "metal",
-        "aura"
-      ]
+      "nodes": {
+        "3,0": "tool",
+        "0,-3": "metal",
+        "-3,3": "aura"
+      }
     },
     {
       "key": "arcana:leather_wand_caps",
       "type": "chemistry",
-      "desc": "puzzle.arcana.chemistry.leather_wand_caps",
-      "nodes": [
-        "flesh",
-        "fabric",
-        "aura"
-      ]
+      "nodes": {
+        "3,0": "flesh",
+        "0,-3": "fabric",
+        "-3,3": "aura"
+      }
     },
     {
       "key": "arcana:nether_stem_wand_core",
       "type": "chemistry",
-      "desc": "puzzle.arcana.chemistry.nether_stem_wand_core",
-      "nodes": [
-        "fire",
-        "undead",
-        "aura"
-      ]
+      "nodes": {
+        "3,0": "fire",
+        "0,-3": "undead",
+        "-3,3": "aura"
+      }
     },
     {
       "key": "arcana:varnished_wood_wand_core",
       "type": "chemistry",
-      "desc": "puzzle.arcana.chemistry.varnished_wood_wand_core",
-      "nodes": [
-        "slime",
-        "tool",
-        "aura"
-      ]
+      "nodes": {
+        "3,0": "slime",
+        "0,-3": "tool",
+        "-3,3": "aura"
+      }
     },
     {
       "key": "arcana:light_focus",
       "type": "chemistry",
-      "desc": "puzzle.arcana.chemistry.light_focus",
-      "nodes": [
-        "light",
-        "magic",
-        "ice"
-      ]
+      "nodes": {
+        "3,0": "light",
+        "0,-3": "magic",
+        "-3,3": "ice"
+      }
     },
     {
       "key": "arcana:portable_hole_focus",
       "type": "chemistry",
-      "desc": "puzzle.arcana.chemistry.portable_hole_focus",
-      "nodes": [
-        "journey",
-        "magic",
-        "void"
-      ]
+      "nodes": {
+        "3,0": "journey",
+        "0,-3": "magic",
+        "-3,3": "void"
+      }
     },
     {
       "key": "arcana:equivalent_exchange_focus",
       "type": "chemistry",
-      "desc": "puzzle.arcana.chemistry.equivalent_exchange_focus",
-      "nodes": [
-        "mining",
-        "magic",
-        "order"
-      ]
+      "nodes": {
+        "3,0": "mining",
+        "0,-3": "magic",
+        "-3,3": "order"
+      }
     },
     {
       "key": "arcana:prismatic_light_focus",
       "type": "chemistry",
-      "desc": "puzzle.arcana.chemistry.prismatic_light_focus",
       "size": 3,
-      "nodes": [
-        "light",
-        "weapon",
-        "magic",
-        "flight"
-      ]
+      "nodes": {
+        "-2,2": "light",
+        "0,2": "weapon",
+        "2,-2": "magic",
+        "0,-2": "flight"
+      }
     },
     {
       "key": "arcana:silverwood_wand_core",
       "type": "chemistry",
-      "desc": "puzzle.arcana.chemistry.silverwood_wand_core",
-      "nodes": [
-        "plant",
-        "magic",
-        "light",
-        "tool",
-        "aura",
-        "light"
-      ]
+      "nodes": {
+        "3,0": "plant",
+        "3,-3": "magic",
+        "0,-3": "light",
+        "-3,0": "tool",
+        "-3,3": "aura",
+        "0,3": "light"
+      }
     }
   ]
 }

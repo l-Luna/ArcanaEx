@@ -23,6 +23,7 @@ import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.*;
+import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3f;
 
 import java.util.ArrayList;
@@ -128,11 +129,11 @@ public final class AspectRenderHelper{
 		vcp.draw();
 	}
 	
-	public static void renderAspectTooltip(Aspect aspect, DrawContext ctx, int x, int y){
+	public static void renderAspectTooltip(@NotNull Aspect aspect, DrawContext ctx, int x, int y){
 		ctx.drawTooltip(MinecraftClient.getInstance().textRenderer, tooltips(aspect), x, y, HoveredTooltipPositioner.INSTANCE);
 	}
 	
-	public static List<TooltipComponent> tooltips(Aspect aspect){
+	public static List<TooltipComponent> tooltips(@NotNull Aspect aspect){
 		List<TooltipComponent> ret = new ArrayList<>(4);
 		ret.add(fromText(aspect.name()));
 		ret.add(fromText(aspect.desc()));

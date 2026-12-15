@@ -22,8 +22,7 @@ public final class Networking{
 		context.register(PkModifyPins.class);
 		context.register(PkGetNote.class);
 		
-		context.register(PkChemistryClick.class);
-		context.register(PkChemistryCombineAspects.class);
+		context.register(PkPuzzleInteraction.class);
 		context.register(PkScreenRequest.class);
 		
 		context.register(PkSwapFocus.class);

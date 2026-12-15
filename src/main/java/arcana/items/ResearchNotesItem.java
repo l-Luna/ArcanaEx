@@ -36,7 +36,7 @@ public class ResearchNotesItem extends Item{
 		super.appendTooltip(stack, ctx, tooltip, type);
 		Identifier puzzleId = stack.getOrDefault(ArcanaDataComponents.RESEARCH_NOTE_PUZZLE_ID, null);
 		if(puzzleId != null){
-			Puzzle puzzle = Research.getPuzzle(puzzleId);
+			Puzzle<?, ?> puzzle = Research.getPuzzle(puzzleId);
 			if(puzzle != null)
 				for(MutableText text : PuzzleRequirementRenderer.tooltipForPuzzle(puzzle))
 					tooltip.add(text.formatted(Formatting.AQUA));
@@ -48,7 +48,7 @@ public class ResearchNotesItem extends Item{
 			ItemStack stack = user.getStackInHand(hand);
 			Identifier puzzleId = stack.getOrDefault(ArcanaDataComponents.RESEARCH_NOTE_PUZZLE_ID, null);
 			if(puzzleId != null){
-				Puzzle puzzle = Research.getPuzzle(puzzleId);
+				Puzzle<?, ?> puzzle = Research.getPuzzle(puzzleId);
 				Researcher researcher = Researcher.from(user);
 				researcher.completePuzzle(puzzle);
 				if(!user.isCreative())

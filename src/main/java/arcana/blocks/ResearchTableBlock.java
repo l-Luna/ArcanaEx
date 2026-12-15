@@ -119,11 +119,8 @@ public class ResearchTableBlock extends ArcanaBigBlock implements Waterloggable,
 	}
 	
 	public void onStateReplaced(BlockState state, World world, BlockPos pos, BlockState newState, boolean moved){
-		if(!state.isOf(newState.getBlock()))
-			if(world.getBlockEntity(pos) instanceof ResearchTableBlockEntity be){
-				ItemScatterer.spawn(world, pos, be.scribingTools);
-				ItemScatterer.spawn(world, pos, be.note);
-			}
+		if(!state.isOf(newState.getBlock()) && world.getBlockEntity(pos) instanceof ResearchTableBlockEntity be)
+			ItemScatterer.spawn(world, pos, be.inventory);
 		
 		super.onStateReplaced(state, world, pos, newState, moved);
 	}

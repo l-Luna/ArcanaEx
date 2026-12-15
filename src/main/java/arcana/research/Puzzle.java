@@ -1,96 +1,49 @@
 package arcana.research;
 
-import arcana.Arcana;
-import arcana.research.puzzles.Chemistry;
-import arcana.research.puzzles.Fieldwork;
-import arcana.research.puzzles.Lighthouses;
-import arcana.util.NbtUtil;
-import com.google.gson.JsonObject;
-import net.minecraft.nbt.NbtCompound;
-import net.minecraft.server.network.ServerPlayerEntity;
+import com.google.common.collect.BiMap;
+import com.google.common.collect.HashBiMap;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import net.minecraft.component.ComponentType;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.Identifier;
-import net.minecraft.util.JsonHelper;
+import net.minecraft.util.math.random.Random;
 
-import java.util.HashMap;
-import java.util.Map;
 import java.util.function.Function;
 
-public abstract class Puzzle{
+public abstract class Puzzle<P, I>{
 	
-	// registry & sync
-	
-	private static final Map<Identifier, Function<JsonObject, Puzzle>> factories = new HashMap<>();
-	private static final Map<Identifier, Function<NbtCompound, Puzzle>> deserializers = new HashMap<>();
-	
-	public static Puzzle makePuzzle(JsonObject contents){
-		return makePuzzle(Arcana.maybeArcId(contents.get("type").getAsString()), contents);
-	}
-	
-	public static Puzzle makePuzzle(Identifier type, JsonObject contents){
-		if(factories.containsKey(type)){
-			var puzzle = factories.get(type).apply(contents);
-			puzzle.id = Identifier.of(contents.get("key").getAsString());
-			puzzle.desc = JsonHelper.getString(contents, "desc", "");
-			return puzzle;
-		}else
-			return null;
-	}
-	
-	public static Puzzle deserialize(NbtCompound passData){
-		Identifier id = Identifier.of(passData.getString("id"));
-		Identifier type = Identifier.of(passData.getString("type"));
-		NbtCompound data = passData.getCompound("data");
-		String desc = passData.getString("desc");
-		if(deserializers.containsKey(type)){
-			var puzzle = deserializers.get(type).apply(data);
-			puzzle.id = id;
-			puzzle.desc = desc;
-			return puzzle;
-		}
-		return null;
-	}
-	
-	public static boolean exists(Identifier type){
-		return factories.containsKey(type);
-	}
-	
-	public static void setup(){
-		factories.put(Chemistry.TYPE, Chemistry::new);
-		deserializers.put(Chemistry.TYPE, Chemistry::new);
-		
-		factories.put(Lighthouses.TYPE, Lighthouses::new);
-		deserializers.put(Lighthouses.TYPE, Lighthouses::new);
-		
-		factories.put(Fieldwork.TYPE, __ -> new Fieldwork());
-		deserializers.put(Fieldwork.TYPE, __ -> new Fieldwork());
-	}
+	public static final BiMap<String, MapCodec<? extends Puzzle<?, ?>>> TYPES = HashBiMap.create();
+	public static final Codec<Puzzle<?, ?>> TYPE_CODEC = Codec
+			.<MapCodec<? extends Puzzle<?, ?>>>stringResolver(TYPES.inverse()::get, TYPES::get)
+			.dispatch(Puzzle::getCodec, Function.identity());
 	
 	//
 	
-	protected Identifier id = null;
-	protected String desc = "";
+	private final Identifier id;
 	
-	public abstract Identifier type();
-	
-	public abstract NbtCompound data();
-	
-	public boolean visible(){
-		return true;
+	protected Puzzle(Identifier id){
+		this.id = id;
 	}
 	
 	public Identifier id(){
 		return id;
 	}
 	
-	public String desc(){
-		return desc;
+	public boolean visible(){
+		return true;
 	}
 	
-	public NbtCompound getPassData(){
-		return NbtUtil.from(Map.of("type", type(), "data", data(), "id", id().toString(), "desc", desc()));
-	}
+	public abstract MapCodec<? extends Puzzle<P, I>> getCodec();
 	
-	public NbtCompound getInitialNoteTag(ServerPlayerEntity player){
-		return new NbtCompound();
-	}
+	public abstract ComponentType<P> getProgressType();
+	
+	public abstract Codec<I> getInteractionCodec();
+	
+	public abstract P createInitialProgress(ServerWorld world, PlayerEntity player, Random rng);
+	
+	public abstract P applyInteraction(P progress, I interaction, ServerWorld world, PlayerEntity player, Random rng);
+	
+	public abstract boolean isComplete(P progress);
 }

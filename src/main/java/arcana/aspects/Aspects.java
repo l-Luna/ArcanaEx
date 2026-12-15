@@ -74,6 +74,8 @@ public final class Aspects{
 	public static final List<Aspect> hasCluster = List.of(AIR, FIRE, WATER, EARTH, ORDER, ENTROPY, AURA);
 	
 	public static Aspect byName(Identifier id){
+		if(!aspects.containsKey(id))
+			throw new IllegalArgumentException("Invalid aspect name %s".formatted(id));
 		return aspects.get(id);
 	}
 	

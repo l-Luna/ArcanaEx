@@ -122,15 +122,41 @@ public class CourierBlock extends BlockWithEntity{
 			sourceSymbols.remove(symbol);
 			sinkSymbols.remove(symbol);
 			(symbol.config.direction == SymbolDirection.SOURCE ? sourceSymbols : sinkSymbols).add(symbol);
+			if(currentTransfer == null)
+				check();
 			markDirtyAndSync();
 		}
 		
 		public void removeSymbol(SymbolInstance symbol){
+			if(currentTransfer != null){
+				boolean pickedUp = state == CourierState.PICKUP || state == CourierState.MOVE_TO_SINK || state == CourierState.DROP;
+				// although it makes sense to allow finishing a transfer if the resource was already picked up,
+				// we can't actually load the source location properly in that case
+				if((currentTransfer.source() == symbol /*&& !pickedUp*/) || currentTransfer.sink() == symbol){
+					if(pickedUp){
+						ResourceAmount<?> stack = currentTransfer.stack();
+						if(stack.resource() instanceof ItemVariant iv){
+							long amount = stack.amount();
+							while(amount > 0){
+								BlockPos toPos = pos;
+								int dropped = (int)Math.min(amount, iv.toStack().getMaxCount());
+								ItemEntity entity = new ItemEntity(world, toPos.getX(), toPos.getY(), toPos.getZ(), iv.toStack(dropped));
+								world.spawnEntity(entity);
+								world.emitGameEvent(entity, GameEvent.ENTITY_PLACE, toPos);
+								amount -= dropped;
+							}
+						}
+					}
+					
+					currentTransfer = null;
+					check();
+					state = currentTransfer != null ? CourierState.MOVE_TO_SOURCE : CourierState.SLEEP;
+				}
+			}
 			symbols.remove(symbol);
 			sourceSymbols.remove(symbol);
 			sinkSymbols.remove(symbol);
 			markDirtyAndSync();
-			// TODO: handle removing symbol involved in transfer
 		}
 		
 		public List<SymbolInstance> getSymbols(){

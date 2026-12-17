@@ -12,6 +12,7 @@ import net.minecraft.client.render.item.ItemRenderer;
 import net.minecraft.client.render.model.json.ModelTransformationMode;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.Util;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.Vec3d;
@@ -117,15 +118,21 @@ public class CourierBlockEntityRenderer implements BlockEntityRenderer<CourierBl
 		for(SymbolInstance symbol : entity.getSymbols()){
 			BlockPos symPos = symbol.pos;
 			boolean source = symbol.config.direction == SymbolConfig.SymbolDirection.SOURCE;
+			float osc = (Util.getMeasuringTimeMs() / 500f) * (source ? 1 : -1);
 			Vec3d from = symPos.toCenterPos().add(symbolDirection(world, symbol).multiply(0.48f)), to = pos.toCenterPos();
 			Vec3d diff = from.subtract(to);
-			Vec3d normal = diff.normalize();
-			buffer.vertex(entry, 0, 0, 0)
-					.color(source ? 1f : 0.1f, 1f, source ? 0.1f : 1f, 1f)
-					.normal(entry, (float)normal.x, (float)normal.y, (float)normal.z);
-			buffer.vertex(entry, diff.toVector3f())
-					.color(1f, 1f, 1f, 1f)
-					.normal(entry, (float)normal.x, (float)normal.y, (float)normal.z);
+			long segments = Math.max(1, Math.round(diff.length()) * 20);
+			for(int i = 0; i < segments; i++){
+				float d1 = (float)i / segments, d2 = (float)(i + 1) / segments;
+				Vec3d segStart = diff.multiply(d1).add(0, 2 * d1 * (1 - d1) * Math.sin(8 * d1 + osc), 0), segEnd = diff.multiply(d2).add(0, 2 * d2 * (1 - d2) * Math.sin(8 * d2 + osc), 0);
+				Vec3d normal = diff.normalize();
+				buffer.vertex(entry, segStart.toVector3f())
+						.color(source ? 1f : 0.1f, 1f, source ? 0.1f : 1f, 1f)
+						.normal(entry, (float)normal.x, (float)normal.y, (float)normal.z);
+				buffer.vertex(entry, segEnd.toVector3f())
+						.color(1f, 1f, 1f, 1f)
+						.normal(entry, (float)normal.x, (float)normal.y, (float)normal.z);
+			}
 		}
 		matrices.pop();
 	}

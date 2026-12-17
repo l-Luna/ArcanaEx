@@ -128,6 +128,10 @@ public class CourierBlock extends BlockWithEntity{
 		}
 		
 		public void removeSymbol(SymbolInstance symbol){
+			symbols.remove(symbol);
+			sourceSymbols.remove(symbol);
+			sinkSymbols.remove(symbol);
+			
 			if(currentTransfer != null){
 				boolean pickedUp = state == CourierState.PICKUP || state == CourierState.MOVE_TO_SINK || state == CourierState.DROP;
 				// although it makes sense to allow finishing a transfer if the resource was already picked up,
@@ -153,9 +157,7 @@ public class CourierBlock extends BlockWithEntity{
 					state = currentTransfer != null ? CourierState.MOVE_TO_SOURCE : CourierState.SLEEP;
 				}
 			}
-			symbols.remove(symbol);
-			sourceSymbols.remove(symbol);
-			sinkSymbols.remove(symbol);
+			
 			markDirtyAndSync();
 		}
 		
@@ -193,8 +195,11 @@ public class CourierBlock extends BlockWithEntity{
 			boolean syncing = nbt.getBoolean("syncing");
 			
 			delayedSymbols.clear();
-			for(long posLong : nbt.getLongArray("symbol_positions"))
-				delayedSymbols.add(BlockPos.fromLong(posLong));
+			for(long posLong : nbt.getLongArray("symbol_positions")){
+				BlockPos pos = BlockPos.fromLong(posLong);
+				if(!delayedSymbols.contains(pos))
+					delayedSymbols.add(pos);
+			}
 			
 			// if reloading symbols on client, avoid recreating symbol instances unless actually changed
 			// the server should send the same order if they haven't

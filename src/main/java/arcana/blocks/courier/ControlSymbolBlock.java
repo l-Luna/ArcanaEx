@@ -4,10 +4,7 @@ import arcana.ArcanaRegistry;
 import arcana.blocks.courier.SymbolConfig.SymbolDirection;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockRenderType;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.BlockWithEntity;
+import net.minecraft.block.*;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemPlacementContext;
@@ -28,6 +25,8 @@ import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockBox;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
+import net.minecraft.util.shape.VoxelShape;
+import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
 import net.minecraft.world.poi.PointOfInterest;
 import net.minecraft.world.poi.PointOfInterestStorage;
@@ -35,6 +34,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Comparator;
+import java.util.Map;
 import java.util.Optional;
 
 import static arcana.Arcana.arcId;
@@ -47,6 +47,14 @@ public class ControlSymbolBlock extends BlockWithEntity{
 	).apply(i, ControlSymbolBlock::new));
 	
 	public static final DirectionProperty FACING = Properties.FACING;
+	protected static final Map<Direction, VoxelShape> SHAPES = Map.of(
+			Direction.UP, Block.createCuboidShape(1, 0, 1, 15, 2, 15),
+			Direction.DOWN, Block.createCuboidShape(1, 15, 1, 15, 16, 15),
+			Direction.NORTH, Block.createCuboidShape(1, 1, 15, 15, 15, 16),
+			Direction.SOUTH, Block.createCuboidShape(1, 1, 0, 15, 15, 1),
+			Direction.EAST, Block.createCuboidShape(0, 1, 1, 1, 15, 15),
+			Direction.WEST, Block.createCuboidShape(15, 1, 1, 16, 15, 15)
+	);
 	
 	public final SymbolType symbolType;
 	
@@ -72,6 +80,10 @@ public class ControlSymbolBlock extends BlockWithEntity{
 		return BlockRenderType.MODEL;
 	}
 	
+	protected VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context){
+		return SHAPES.get(state.get(FACING).getOpposite());
+	}
+	
 	public BlockEntity createBlockEntity(BlockPos pos, BlockState state){
 		BE be = new BE(pos, state);
 		be.symbolType = symbolType;
@@ -83,16 +95,21 @@ public class ControlSymbolBlock extends BlockWithEntity{
 			if(player.isSneaking()){
 				// temp flip direction
 				be.config.direction = be.config.direction == SymbolDirection.SOURCE ? SymbolDirection.SINK : SymbolDirection.SOURCE;
-				if(be.linkedCourierPos != null && world.getBlockEntity(be.linkedCourierPos) instanceof CourierBlock.BE courierBe)
+				if(be.linkedCourierPos != null && world.getBlockEntity(be.linkedCourierPos) instanceof CourierBlock.BE courierBe){
+					// TODO: keep these in sync better
+					be.instance.config.direction = be.config.direction;
 					courierBe.updateSymbol(be.instance);
+				}
 				be.markDirtyAndSync();
 			}else if(world instanceof ServerWorld sw){
 				// temp link to courier
 				getNearestCourier(pos, sw).ifPresent(courierBe -> {
-					if(be.linkedCourierPos != null
-							&& !be.linkedCourierPos.equals(courierBe.getPos())
-							&& world.getBlockEntity(be.linkedCourierPos) instanceof CourierBlock.BE oldCourierBe)
-						oldCourierBe.removeSymbol(be.instance);
+					if(be.linkedCourierPos != null){
+						if(be.linkedCourierPos.equals(courierBe.getPos()))
+							return;
+						else if(world.getBlockEntity(be.linkedCourierPos) instanceof CourierBlock.BE oldCourierBe)
+							oldCourierBe.removeSymbol(be.instance);
+					}
 					
 					be.instance = courierBe.addSymbolFromBlock(be, state);
 					be.linkedCourierPos = courierBe.getPos();

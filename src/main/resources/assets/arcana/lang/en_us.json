@@ -508,9 +508,15 @@
     "crystallization_press": "Crystallization Press",
     "mystic_mist": "Mystic Mist",
     "magic_mirror": "Magic Mirror",
-    "courier": "Levitational Courier",
     "warded_campfire": "Warded Campfire",
     "crimson_campfire": "Crimson Campfire",
+
+    "courier": "Levitational Courier",
+    "control_symbol": {
+      "inventory": "Control Symbol: Inventory",
+      "pedestal_item": "Control Symbol: Pedestal Focus",
+      "void": "Control Symbol: Void"
+    },
 
     "arcanium_block": "Arcanium Block",
     "thaumium_block": "Thaumium Block",
@@ -685,8 +691,6 @@
 
     "gleaming_lamplight": "Gleaming Lamplight",
     "chiseled_gleaming_lamplight": "Solar Gleaming Lamplight",
-
-    "control_symbol": "Control Symbol: {}",
 
     "light_block": "Light Block",
     "taint_goo": "Taint Goo",

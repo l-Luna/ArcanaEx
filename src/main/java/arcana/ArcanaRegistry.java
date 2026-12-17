@@ -432,7 +432,7 @@ public final class ArcanaRegistry{
 	public static final Block WARDED_CAMPFIRE = new WardedCampfireBlock(of(Material.WOOD).dropsSelf().usesTool(AXE_MINEABLE).renderLayer(CUTOUT).strength(2).sounds(BlockSoundGroup.WOOD).luminance(whenLit(15)).nonOpaque());
 	public static final Block CRIMSON_CAMPFIRE = new CrimsonCampfireBlock(of(Material.WOOD).dropsSelf().usesTool(AXE_MINEABLE).renderLayer(CUTOUT).strength(2).sounds(BlockSoundGroup.WOOD).luminance(whenLit(15)).nonOpaque());
 	public static final Block COURIER = new CourierBlock(of(Material.METAL).usesTool(PICKAXE_MINEABLE).renderLayer(CUTOUT).strength(1.8f).sounds(BlockSoundGroup.HEAVY_CORE).nonOpaque());
-	public static final List<ControlSymbolBlock> CONTROL_SYMBOLS = SymbolType.TYPES.values().stream().map(ty -> new ControlSymbolBlock(of(Material.METAL).usesTool(PICKAXE_MINEABLE).renderLayer(CUTOUT).strength(0.3f).sounds(BlockSoundGroup.HEAVY_CORE).nonOpaque(), ty)).toList();
+	public static final List<ControlSymbolBlock> CONTROL_SYMBOLS = SymbolType.TYPES.values().stream().map(ty -> new ControlSymbolBlock(of(Material.METAL).usesTool(PICKAXE_MINEABLE).renderLayer(CUTOUT).noCollision().strength(0.3f).sounds(BlockSoundGroup.HEAVY_CORE), ty)).toList();
 	
 	public static final Block ARCANIUM_BLOCK = new Block(of(Material.METAL, MapColor.PINK).group(Tab.RESOURCES).dropsSelf().requiresTool(PICKAXE_MINEABLE).strength(5, 6).sounds(BlockSoundGroup.METAL));
 	public static final Block THAUMIUM_BLOCK = new Block(of(Material.METAL, MapColor.DARK_DULL_PINK).group(Tab.RESOURCES).dropsSelf().requiresTool(PICKAXE_MINEABLE).strength(5, 6).sounds(BlockSoundGroup.METAL));

@@ -331,6 +331,7 @@ public final class ArcanaRegistry{
 	public static final Item CRYSTAL_CAPACITOR_FOCUS = new CrystalCapacitorFocusItem(new ArcanaItemSettings().group(Tab.EQUIPMENT).maxCount(1).maxDamage(6));
 	public static final Item WARD_FOCUS = new WardFocusItem(new ArcanaItemSettings().group(Tab.EQUIPMENT).maxCount(1).rarity(Rarity.UNCOMMON));
 	public static final Item FOLLOW_ME_FOCUS = new FollowMeFocus(GROUPED_EQUIPMENT_SINGLE);
+	public static final Item ATTUNE_DETUNE_FOCUS = new AttuneDetuneFocusItem(GROUPED_EQUIPMENT_SINGLE);
 	//public static final Item CONSUME_REBUKE_FOCUS = new ConsumeRebukeFocus(GROUPED_EQUIPMENT_SINGLE);
 	
 	// caps...
@@ -692,6 +693,7 @@ public final class ArcanaRegistry{
 	
 	public static ParticleType<CubeParticleEffect> WARDING_EFFECT = FabricParticleTypes.complex(CubeParticleEffect::createCodec, CubeParticleEffect::createPacketCodec);
 	public static ParticleType<CubeParticleEffect> INFESTED_EFFECT = FabricParticleTypes.complex(CubeParticleEffect::createCodec, CubeParticleEffect::createPacketCodec);
+	public static ParticleType<CubeParticleEffect> DETUNE_EFFECT = FabricParticleTypes.complex(CubeParticleEffect::createCodec, CubeParticleEffect::createPacketCodec);
 	
 	public static ParticleType<BlockStateParticleEffect> HUNGRY_NODE_DISC = FabricParticleTypes.complex(BlockStateParticleEffect::createCodec, BlockStateParticleEffect::createPacketCodec);
 	public static ParticleType<BlockStateParticleEffect> HUNGRY_NODE_BLOCK = FabricParticleTypes.complex(BlockStateParticleEffect::createCodec, BlockStateParticleEffect::createPacketCodec);
@@ -995,6 +997,7 @@ public final class ArcanaRegistry{
 		registerItem("crystal_capacitor_focus", CRYSTAL_CAPACITOR_FOCUS);
 		registerItem("ward_focus", WARD_FOCUS);
 		registerItem("follow_me_focus", FOLLOW_ME_FOCUS);
+		registerItem("attune_detune_focus", ATTUNE_DETUNE_FOCUS);
 		//registerItem("consume_rebuke_focus", CONSUME_REBUKE_FOCUS);
 		
 		registerItem("iron_wand_cap", IRON_WAND_CAP);
@@ -1415,6 +1418,7 @@ public final class ArcanaRegistry{
 		
 		registerParticleType("warding_effect", WARDING_EFFECT);
 		registerParticleType("infested_effect", INFESTED_EFFECT);
+		registerParticleType("detune_effect", DETUNE_EFFECT);
 		
 		registerParticleType("hungry_node_disc", HUNGRY_NODE_DISC);
 		registerParticleType("hungry_node_block", HUNGRY_NODE_BLOCK);

@@ -99,10 +99,12 @@ public class WandItem extends Item implements FabricItem, WarpingItem, CustomCre
 					world.addParticle(ParticleTypes.END_ROD, (pos.getX() - .1f) + world.random.nextDouble() * 1.2f, (pos.getY() - .1f) + world.random.nextDouble() * 1.2f, (pos.getZ() - .1f) + world.random.nextDouble() * 1.2f, 0, 0, 0);
 				return ActionResult.SUCCESS;
 			}
-			if(state.getBlock() == ArcanaRegistry.INFUSION_MATRIX)
-				if(world.getBlockEntity(pos) instanceof InfusionMatrixBlockEntity e)
-					e.activate(player);
-		}else if(focusStack.getItem() instanceof FocusItem fi){
+			if(state.getBlock() == ArcanaRegistry.INFUSION_MATRIX && world.getBlockEntity(pos) instanceof InfusionMatrixBlockEntity e){
+				e.activate(player);
+				return ActionResult.SUCCESS;
+			}
+		}
+		if(focusStack.getItem() instanceof FocusItem fi){
 			ScaledAspectMap cost = fi.castCost(wandStack, focusStack, player);
 			cost.multiply(aspect -> costMultiplier(aspect, wandStack, player));
 			if(aspectsFrom(wandStack).contains(cost)){

@@ -1,0 +1,148 @@
+{
+	"format_version": "1.21.6",
+	"credit": "Made by Falkor",
+	"textures": {
+		"1": "arcana:item/wand/foci/attune_detune_focus",
+		"particle": "arcana:item/wand/foci/attune_detune_focus"
+	},
+	"elements": [
+		{
+			"name": "Holder",
+			"from": [6.7, 16.9, 6.7],
+			"to": [9.3, 18, 9.3],
+			"rotation": {"angle": 0, "axis": "y", "origin": [15, 23, 15]},
+			"faces": {
+				"north": {"uv": [0, 4, 2, 6], "texture": "#1"},
+				"east": {"uv": [0, 4, 2, 6], "texture": "#1"},
+				"south": {"uv": [0, 4, 2, 6], "texture": "#1"},
+				"west": {"uv": [0, 4, 2, 6], "texture": "#1"},
+				"up": {"uv": [0, 4, 2, 6], "texture": "#1"},
+				"down": {"uv": [0, 6, 2, 8], "texture": "#1"}
+			}
+		},
+		{
+			"name": "Crystal",
+			"from": [6.8, 17.75, 6.8],
+			"to": [9.2, 19.9, 9.2],
+			"rotation": {"angle": 0, "axis": "y", "origin": [15, 22.5, 15]},
+			"faces": {
+				"north": {"uv": [2, 2, 4, 4], "texture": "#1"},
+				"east": {"uv": [2, 2, 4, 4], "texture": "#1"},
+				"south": {"uv": [2, 2, 4, 4], "texture": "#1"},
+				"west": {"uv": [2, 2, 4, 4], "texture": "#1"},
+				"up": {"uv": [2, 0, 4, 2], "texture": "#1"},
+				"down": {"uv": [2, 2, 4, 4], "texture": "#1"}
+			}
+		},
+		{
+			"name": "Light",
+			"from": [7.05, 17.75, 7.05],
+			"to": [8.95, 19.4, 8.95],
+			"rotation": {"angle": 0, "axis": "y", "origin": [14.5, 22.5, 15.5]},
+			"faces": {
+				"north": {"uv": [0, 0, 2, 2], "texture": "#1"},
+				"east": {"uv": [0, 0, 2, 2], "texture": "#1"},
+				"south": {"uv": [0, 0, 2, 2], "texture": "#1"},
+				"west": {"uv": [0, 0, 2, 2], "texture": "#1"},
+				"up": {"uv": [0, 2, 2, 4], "texture": "#1"},
+				"down": {"uv": [0, 0, 2, 2], "texture": "#1"}
+			}
+		},
+		{
+			"name": "Gem",
+			"from": [7.5, 15.25, 7.25],
+			"to": [8.5, 15.75, 8.75],
+			"rotation": {"angle": 0, "axis": "y", "origin": [16.5, 20.5, 17.75]},
+			"faces": {
+				"north": {"uv": [0, 6, 2, 8], "texture": "#1"},
+				"east": {"uv": [0, 6, 2, 8], "texture": "#1"},
+				"south": {"uv": [0, 6, 2, 8], "texture": "#1"},
+				"west": {"uv": [0, 6, 2, 8], "texture": "#1"},
+				"up": {"uv": [0, 6, 2, 8], "texture": "#1"},
+				"down": {"uv": [0, 6, 2, 8], "texture": "#1"}
+			}
+		},
+		{
+			"name": "Gem",
+			"from": [7.25, 15.25, 7.5],
+			"to": [8.75, 15.75, 8.5],
+			"rotation": {"angle": 0, "axis": "y", "origin": [15.75, 20.75, 18.25]},
+			"faces": {
+				"north": {"uv": [0, 6, 2, 8], "texture": "#1"},
+				"east": {"uv": [0, 6, 2, 8], "texture": "#1"},
+				"south": {"uv": [0, 6, 2, 8], "texture": "#1"},
+				"west": {"uv": [0, 6, 2, 8], "texture": "#1"},
+				"up": {"uv": [0, 6, 2, 8], "texture": "#1"},
+				"down": {"uv": [0, 6, 2, 8], "texture": "#1"}
+			}
+		},
+		{
+			"name": "Glow",
+			"from": [4.5, 17, 4.5],
+			"to": [11.5, 17.01, 11.5],
+			"rotation": {"angle": 0, "axis": "y", "origin": [14.5, 21.75, 17.5]},
+			"faces": {
+				"north": {"uv": [4, 13, 12, 13.5], "texture": "#1"},
+				"east": {"uv": [4, 13, 12, 13.5], "texture": "#1"},
+				"south": {"uv": [4, 13, 12, 13.5], "texture": "#1"},
+				"west": {"uv": [4, 13, 12, 13.5], "texture": "#1"},
+				"up": {"uv": [4, 4, 13, 13], "texture": "#1"},
+				"down": {"uv": [4, 4, 13, 13], "texture": "#1"}
+			}
+		}
+	],
+	"display": {
+		"thirdperson_righthand": {
+			"translation": [0, 0.25, 0]
+		},
+		"firstperson_righthand": {
+			"translation": [0, 1.25, 0],
+			"scale": [0.75, 0.75, 0.75]
+		},
+		"firstperson_lefthand": {
+			"translation": [0, 1.25, 0],
+			"scale": [0.75, 0.75, 0.75]
+		},
+		"gui": {
+			"rotation": [0, 0, -45]
+		},
+		"fixed": {
+			"translation": [0, 0, -0.75]
+		}
+	},
+	"groups": [
+		{
+			"name": "Focus",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [
+				0,
+				1,
+				2,
+				{
+					"name": "Top Notch",
+					"origin": [15.75, 21.75, 18.25],
+					"scope": 0,
+					"color": 0,
+					"children": []
+				},
+				{
+					"name": "Middle Notch",
+					"origin": [15.75, 20.75, 18.25],
+					"scope": 0,
+					"color": 0,
+					"children": []
+				},
+				{
+					"name": "Bottom Notch",
+					"origin": [16.5, 19.5, 17.75],
+					"scope": 0,
+					"color": 0,
+					"children": [3, 4]
+				},
+				5
+			]
+		}
+	]
+}

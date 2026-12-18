@@ -48,6 +48,19 @@ public enum CubeParticleStyle{
 			return 20;
 		}
 	},
+	APPEAR_FAST{
+		float easeAlpha(float o){
+			return (4*o*(1-o)) * 0.25f;
+		}
+		
+		float easeScale(float o){
+			return 1;
+		}
+		
+		int maxLife(){
+			return 10;
+		}
+	},
 	DISAPPEAR{
 		float easeAlpha(float o){
 			return 1 - o;

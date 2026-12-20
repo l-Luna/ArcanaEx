@@ -28,7 +28,7 @@ public interface Focus{
 		return ActionResult.PASS;
 	}
 	
-	default ActionResult castOnBlock(ItemUsageContext ctx){
+	default ActionResult castOnBlock(ItemStack wand, ItemStack focus, ItemUsageContext ctx){
 		return ActionResult.PASS;
 	}
 	

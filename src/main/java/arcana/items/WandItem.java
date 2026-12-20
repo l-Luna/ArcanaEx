@@ -43,6 +43,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
+import java.util.function.Function;
 
 public class WandItem extends Item implements FabricItem, WarpingItem, CustomCreativePresentationItem{
 	
@@ -108,13 +109,13 @@ public class WandItem extends Item implements FabricItem, WarpingItem, CustomCre
 			ScaledAspectMap cost = fi.castCost(wandStack, focusStack, player);
 			cost.multiply(aspect -> costMultiplier(aspect, wandStack, player));
 			if(aspectsFrom(wandStack).contains(cost)){
-				ActionResult result = fi.castOnBlock(context);
+				ActionResult result = fi.castOnBlock(wandStack, focusStack, context);
 				Researcher.from(player).markFocusCast(fi);
 				if(result != ActionResult.PASS && result != ActionResult.FAIL){
 					// no point charging for something that didn't work
 					updateAspects(wandStack, aspects -> aspects.take(cost));
-					// updateFocus(wandStack, oldFocus -> oldFocus.setDamage(focusStack.getDamage()));
 				}
+				putFocus(wandStack, focusStack);
 				return result;
 			}
 		}
@@ -135,8 +136,8 @@ public class WandItem extends Item implements FabricItem, WarpingItem, CustomCre
 				if(result != ActionResult.PASS && result != ActionResult.FAIL){
 					// no point charging for something that didn't work
 					updateAspects(wandStack, aspects -> aspects.take(cost));
-					// updateFocus(wandStack, oldFocus -> oldFocus.setDamage(focusStack.getDamage()));
 				}
+				putFocus(wandStack, focusStack);
 				return result;
 			}
 		}
@@ -197,6 +198,7 @@ public class WandItem extends Item implements FabricItem, WarpingItem, CustomCre
 				Researcher.from(user).markFocusCast(fi);
 				if(result != ActionResult.PASS && result != ActionResult.FAIL)
 					updateAspects(wandStack, aspects -> aspects.take(cost));
+				putFocus(wandStack, focusStack);
 				startUsing = result == ActionResult.PASS;
 			}
 		}
@@ -309,6 +311,10 @@ public class WandItem extends Item implements FabricItem, WarpingItem, CustomCre
 		});
 	}
 	
+	public static <T> T updateFocus(ItemStack wand, Function<ItemStack, T> updater){
+		return WandDataComponent.apply(wand, component -> updater.apply(component.focus));
+	}
+	
 	public static void updateFocus(ItemStack wand, Consumer<ItemStack> updater){
 		WandDataComponent.run(wand, component -> updater.accept(component.focus));
 	}
@@ -322,7 +328,7 @@ public class WandItem extends Item implements FabricItem, WarpingItem, CustomCre
 	}
 	
 	public static @NotNull ItemStack focusFrom(ItemStack stack){
-		return dataFrom(stack).focus;
+		return dataFrom(stack).focus.copy();
 	}
 	
 	public static void putFocus(ItemStack wand, ItemStack focus){

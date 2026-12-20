@@ -98,9 +98,6 @@ public class FollowMeFocus extends FocusItem{
 				}
 			}
 		}
-		
-		// try to get target, & if it exists, create pointing visual
-		// if it exists and is consumable, well, you know
-		return super.cast(wand, focus, user);
+		return ActionResult.PASS;
 	}
 }

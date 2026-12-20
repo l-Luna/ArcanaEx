@@ -26,7 +26,7 @@ public class LightFocusItem extends FocusItem{
 		return AspectMap.fromAspectStacks(new AspectStack(Aspects.AIR, 2), new AspectStack(Aspects.FIRE, 2));
 	}
 	
-	public ActionResult castOnBlock(ItemUsageContext ctx){
+	public ActionResult castOnBlock(ItemStack wand, ItemStack focus, ItemUsageContext ctx){
 		BlockPos toSet = ctx.getBlockPos().offset(ctx.getSide());
 		BlockState there = ctx.getWorld().getBlockState(toSet);
 		if(there.isAir() || there.isReplaceable()){
@@ -34,6 +34,6 @@ public class LightFocusItem extends FocusItem{
 			ctx.getWorld().setBlockState(toSet, ArcanaRegistry.TEMPORARY_LIGHT_BLOCK.getDefaultState().with(WATERLOGGED, wet));
 			return ActionResult.SUCCESS;
 		}
-		return super.castOnBlock(ctx);
+		return ActionResult.PASS;
 	}
 }

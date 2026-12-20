@@ -32,7 +32,7 @@ public class WandDataComponent{
 	}
 	
 	public WandDataComponent copy(){
-		return new WandDataComponent(cap, core, focus, stored);
+		return new WandDataComponent(cap, core, focus.copy(), stored);
 	}
 	
 	public static WandDataComponent createDefault(){

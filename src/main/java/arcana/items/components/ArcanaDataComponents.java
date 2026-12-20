@@ -3,6 +3,8 @@ package arcana.items.components;
 import arcana.ArcanaRegistry;
 import arcana.aspects.AspectMap;
 import arcana.aspects.AspectStack;
+import arcana.items.foci.attune_detune.AttuneState;
+import arcana.items.foci.attune_detune.ConfigureMode;
 import arcana.research.puzzles.Chemistry;
 import arcana.util.ArrayInventory;
 import arcana.util.CodecUtil;
@@ -52,6 +54,9 @@ public class ArcanaDataComponents{
 	
 	public static final ComponentType<WandDataComponent> WAND_DATA = create(WandDataComponent.CODEC);
 	
+	public static final ComponentType<ConfigureMode> CONFIGURE_FOCUS_MODE = create(CodecUtil.enumCodec(ConfigureMode.values()));
+	public static final ComponentType<AttuneState> CONFIGURE_FOCUS_ATTUNE_STATE = create(AttuneState.CODEC);
+	
 	// research puzzles (stored on notes)
 	public static final ComponentType<Chemistry.Progress> CHEMISTRY_PROGRESS = create(Chemistry.Progress.CODEC);
 	
@@ -78,6 +83,9 @@ public class ArcanaDataComponents{
 		register("research_note_puzzle_id", RESEARCH_NOTE_PUZZLE_ID);
 		register("research_note_puzzle_data", RESEARCH_NOTE_PUZZLE_DATA);
 		register("wand_data", WAND_DATA);
+		
+		register("configure_focus/mode", CONFIGURE_FOCUS_MODE);
+		register("configure_focus/attune_state", CONFIGURE_FOCUS_ATTUNE_STATE);
 		
 		register("puzzle/chemistry", CHEMISTRY_PROGRESS);
 	}

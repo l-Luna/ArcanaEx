@@ -1,6 +1,7 @@
 package arcana.blocks.courier;
 
 import arcana.ArcanaRegistry;
+import arcana.api.Attunable;
 import arcana.blocks.courier.SymbolConfig.SymbolDirection;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -33,13 +34,11 @@ import net.minecraft.world.poi.PointOfInterestStorage;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Comparator;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 
 import static arcana.Arcana.arcId;
 
-public class ControlSymbolBlock extends BlockWithEntity{
+public class ControlSymbolBlock extends BlockWithEntity implements Attunable{
 	
 	private static final MapCodec<ControlSymbolBlock> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
 			createSettingsCodec(),
@@ -138,6 +137,38 @@ public class ControlSymbolBlock extends BlockWithEntity{
 				.map(PointOfInterest::getPos)
 				.flatMap(p -> Optional.ofNullable(sw.getBlockEntity(p)))
 				.flatMap(be -> be instanceof CourierBlock.BE c ? Optional.of(c) : Optional.empty());
+	}
+	
+	public Set<BlockPos> getTargets(World world, BlockPos pos){
+		return world.getBlockEntity(pos) instanceof BE be && be.linkedCourierPos != null ? Set.of(be.linkedCourierPos) : Set.of();
+	}
+	
+	public Set<BlockPos> suggestTargets(World world, BlockPos pos){
+		// how to suggest these on client? or do we just send it
+		return Set.of();
+	}
+	
+	public boolean hasMultiTarget(World world, BlockPos pos){
+		return false;
+	}
+	
+	public boolean attuneTo(World world, BlockPos pos, BlockPos targetPos, PlayerEntity player, boolean disconnect){
+		// old connect logic goes here
+		if(!(world.getBlockEntity(pos) instanceof BE be) || !(world.getBlockEntity(targetPos) instanceof CourierBlock.BE courierBe))
+			return false;
+		
+		if(disconnect){
+			if(!Objects.equals(be.linkedCourierPos, targetPos))
+				return false;
+			// courierBe here is the old courier
+			courierBe.removeSymbol(be.instance);
+			be.instance = null;
+			be.linkedCourierPos = null;
+		}else{
+			// agonising suffering
+			// disconnect from the old...
+		}
+		return true;
 	}
 	
 	public static class BE extends BlockEntity{

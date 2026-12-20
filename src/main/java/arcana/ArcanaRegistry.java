@@ -36,6 +36,7 @@ import arcana.items.creative.NodePlacerItem;
 import arcana.items.creative.NodeRemoverItem;
 import arcana.items.creative.TaintConverterItem;
 import arcana.items.foci.*;
+import arcana.items.foci.attune_detune.ConfigureFocusItem;
 import arcana.items.trinkets.*;
 import arcana.screens.*;
 import arcana.util.AmbientLightLootCondition;
@@ -331,7 +332,7 @@ public final class ArcanaRegistry{
 	public static final Item CRYSTAL_CAPACITOR_FOCUS = new CrystalCapacitorFocusItem(new ArcanaItemSettings().group(Tab.EQUIPMENT).maxCount(1).maxDamage(6));
 	public static final Item WARD_FOCUS = new WardFocusItem(new ArcanaItemSettings().group(Tab.EQUIPMENT).maxCount(1).rarity(Rarity.UNCOMMON));
 	public static final Item FOLLOW_ME_FOCUS = new FollowMeFocus(GROUPED_EQUIPMENT_SINGLE);
-	public static final Item ATTUNE_DETUNE_FOCUS = new AttuneDetuneFocusItem(GROUPED_EQUIPMENT_SINGLE);
+	public static final Item ATTUNE_DETUNE_FOCUS = new ConfigureFocusItem(GROUPED_EQUIPMENT_SINGLE);
 	//public static final Item CONSUME_REBUKE_FOCUS = new ConsumeRebukeFocus(GROUPED_EQUIPMENT_SINGLE);
 	
 	// caps...

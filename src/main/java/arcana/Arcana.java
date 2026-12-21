@@ -36,7 +36,6 @@ import arcana.world.zones.density.NodeProximityDensityProvider;
 import arcana.worldgen.ArcanaFeatures;
 import arcana.worldgen.ArcanaOverworldBiomes;
 import com.mojang.serialization.Codec;
-import com.unascribed.lib39.dessicant.api.DessicantControl;
 import dev.emi.trinkets.api.event.TrinketDropCallback;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.entity.event.v1.ServerEntityCombatEvents;
@@ -68,9 +67,6 @@ public final class Arcana implements ModInitializer{
 	@Override
 	public void onInitialize(){
 		LOGGER.info("Loading Arcana");
-		
-		// for dessicant tips
-		DessicantControl.optIn(MODID);
 		
 		ArcanaSounds.setup();
 		ArcanaEnchantmentComponents.setup();

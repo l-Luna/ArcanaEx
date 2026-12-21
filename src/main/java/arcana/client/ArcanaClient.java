@@ -3,6 +3,7 @@ package arcana.client;
 import arcana.Arcana;
 import arcana.ArcanaRegistry;
 import arcana.ReflectivelyUtilized;
+import arcana.api.WarpingItem;
 import arcana.aspects.*;
 import arcana.blocks.ArcanaBlockSettings;
 import arcana.blocks.be.CrucibleBlockEntity;
@@ -54,10 +55,13 @@ import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.render.block.entity.BlockEntityRendererFactory;
 import net.minecraft.client.render.block.entity.CampfireBlockEntityRenderer;
 import net.minecraft.client.render.entity.FlyingItemEntityRenderer;
+import net.minecraft.client.resource.language.I18n;
 import net.minecraft.item.BlockItem;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.tooltip.BundleTooltipData;
 import net.minecraft.item.tooltip.TooltipData;
+import net.minecraft.registry.Registries;
 import net.minecraft.resource.ResourceManager;
 import net.minecraft.resource.ResourceType;
 import net.minecraft.text.Text;
@@ -99,8 +103,25 @@ public final class ArcanaClient implements ClientModInitializer{
 			return null;
 		});
 		ItemTooltipCallback.EVENT.register(arcId("early"), (stack, ctx, type, lines) -> {
+			Item item = stack.getItem();
 			if(stack.get(ArcanaDataComponents.FRAGILE) != null)
 				lines.add(1, Text.translatable("tooltip.arcana.fragile").formatted(Formatting.GRAY));
+			
+			if(stack.getItem() instanceof WarpingItem wi){
+				int warp = wi.warping(stack, MinecraftClient.getInstance().player);
+				if(warp > 0)
+					lines.add(1, WarpingItem.warpingTooltip(warp));
+			}
+			
+			// reimplement dessicant's auto-tips to avoid also getting unwanted auto-drops
+			if(Registries.ITEM.getId(item).getNamespace().equals(Arcana.MODID)){
+				int i = 1;
+				while(I18n.hasTranslation(stack.getTranslationKey() + ".tip." + i)){
+					// first extra tip should be added below the item name (position 1), then in order
+					lines.add(i, Text.translatable(stack.getTranslationKey() + ".tip." + i));
+					i++;
+				}
+			}
 		});
 		
 		WorldRenderEvents.START.register(ZoneEffects::onFrameStart);

@@ -47,7 +47,6 @@ public class ClawTrinketItem extends TrinketItem implements WarpingItem{
 		float bonus = getUnarmedAttackBonus();
 		Object txt = bonus == (int)bonus ? (Object)(int)bonus : bonus;
 		tooltip.add(Text.translatable("tooltip.arcana.unarmed_damage", txt).formatted(Formatting.BLUE));
-		tooltip.add(WarpingItem.warpingTooltip(ruby ? 3 : 1));
 	}
 	
 	public static void handleEntityDeath(ServerWorld world, Entity killerEntity, LivingEntity killed){

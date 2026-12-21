@@ -37,6 +37,5 @@ public class WarpBasedDiscountTrinketItem extends TrinketItem implements Warping
 	public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, TooltipType type){
 		int percentOff = percentOff(stack, null, MinecraftClient.getInstance().player);
 		tooltip.add(Text.translatable("tooltip.arcana.wand.discount.all", percentOff).formatted(Formatting.DARK_PURPLE));
-		tooltip.add(WarpingItem.warpingTooltip(2));
 	}
 }

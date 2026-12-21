@@ -17,18 +17,13 @@ import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.tooltip.TooltipType;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
-import net.minecraft.text.Text;
 import net.minecraft.util.Arm;
 import net.minecraft.util.Hand;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.RotationAxis;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.List;
 
 import static arcana.Arcana.arcId;
 
@@ -75,12 +70,6 @@ public class CrimsonLeechItem extends Item implements AnimatedSwingItem, Warping
 			// TODO: custom lifesteal sound, vfx
 			world.playSound(null, killed.getX(), killed.getY(), killed.getZ(), SoundEvents.ENTITY_CAT_HISS, SoundCategory.HOSTILE, 0.5f, 0.5f, 0);
 		}
-	}
-	
-	@Environment(EnvType.CLIENT)
-	public void appendTooltip(ItemStack stack, @Nullable TooltipContext ctx, List<Text> tooltip, TooltipType type){
-		super.appendTooltip(stack, ctx, tooltip, type);
-		tooltip.add(WarpingItem.warpingTooltip(2));
 	}
 	
 	@Environment(EnvType.CLIENT)

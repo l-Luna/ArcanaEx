@@ -240,9 +240,6 @@ public class WandItem extends Item implements FabricItem, WarpingItem, CustomCre
 			cost.multiply(aspect -> costMultiplier(aspect, stack, player));
 			tooltip.add(costText(cost));
 		}
-		int warping = warping(stack, player);
-		if(warping != 0)
-			tooltip.add(WarpingItem.warpingTooltip(warping));
 		// if the discount in all primals is the same, say vis discount, otherwise list every aspect
 		int air = percentOff(Aspects.AIR, stack, player);
 		boolean all = true;

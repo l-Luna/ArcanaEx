@@ -9,7 +9,6 @@ import net.minecraft.util.Formatting;
 
 public interface WarpingItem{
 	
-	// bonus warping, based on NBT; displaying the tooltip is your responsibility
 	int warping(ItemStack stack, PlayerEntity player);
 	
 	@Environment(EnvType.CLIENT)

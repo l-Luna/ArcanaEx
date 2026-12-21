@@ -1,6 +1,8 @@
 package arcana.client.entity;
 
 import arcana.entities.wisps.WispLikeEntity;
+import arcana.items.GogglesOfRevealingItem;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.render.LightmapTextureManager;
 import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.render.VertexConsumer;
@@ -46,6 +48,7 @@ public class WispLikeEntityRenderer<T extends WispLikeEntity> extends EntityRend
 	
 	public void render(T entity, float yaw, float tickDelta, MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light){
 		float entityTime = entity.age + tickDelta;
+		boolean hasGoggles = GogglesOfRevealingItem.hasRevealing(MinecraftClient.getInstance().player);
 		
 		matrices.push();
 		matrices.translate(0, 0.75f, 0);
@@ -55,8 +58,9 @@ public class WispLikeEntityRenderer<T extends WispLikeEntity> extends EntityRend
 		float deathLerp = entity.deathTime > 0 ? 1 - (entity.deathTime + tickDelta) / 20f : 1;
 		float hurtLerp = entity.hurtTime > 0 ? MathHelper.clamp(entity.hurtTime - tickDelta - 1, 0, 8) / 8f : 0;
 		
-		renderInner(entity, matrices, entityTime, birthLerp, deathLerp, hurtLerp, 0.8f, vertexConsumers.getBuffer(layer));
-		renderInner(entity, matrices, entityTime, birthLerp, deathLerp, hurtLerp, 0.2f, vertexConsumers.getBuffer(layerDark));
+		if(hasGoggles)
+			renderInner(entity, matrices, entityTime, birthLerp, deathLerp, hurtLerp, 0.8f, vertexConsumers.getBuffer(layer));
+		renderInner(entity, matrices, entityTime, birthLerp, deathLerp, hurtLerp, 0.2f, vertexConsumers.getBuffer(hasGoggles ? layerDark : layer));
 		
 		matrices.pop();
 		super.render(entity, yaw, tickDelta, matrices, vertexConsumers, light);

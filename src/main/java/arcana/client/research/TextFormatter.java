@@ -346,7 +346,7 @@ public class TextFormatter{
 				for(Addendum addendum : entry.addenda())
 					if(addendum.sections().get(0).equals(section)){
 						String adName = I18n.translate(addendum.name());
-						in = "{c}{size:1.2}" + I18n.translate("research.entry.addendum", adName) + "{r}{~sep}" + in;
+						in = "{c}{size:1.3}{i}%s{r}{~sep}%s".formatted(adName, in);
 						break;
 					}
 			}

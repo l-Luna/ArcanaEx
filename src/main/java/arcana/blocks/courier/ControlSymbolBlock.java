@@ -29,14 +29,11 @@ import net.minecraft.util.math.Direction;
 import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
-import net.minecraft.world.poi.PointOfInterest;
-import net.minecraft.world.poi.PointOfInterestStorage;
-import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.*;
-
-import static arcana.Arcana.arcId;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
 
 public class ControlSymbolBlock extends BlockWithEntity implements Attunable{
 	
@@ -100,22 +97,8 @@ public class ControlSymbolBlock extends BlockWithEntity implements Attunable{
 					courierBe.updateSymbol(be.instance);
 				}
 				be.markDirtyAndSync();
-			}else if(world instanceof ServerWorld sw){
-				// temp link to courier
-				getNearestCourier(pos, sw).ifPresent(courierBe -> {
-					if(be.linkedCourierPos != null){
-						if(be.linkedCourierPos.equals(courierBe.getPos()))
-							return;
-						else if(world.getBlockEntity(be.linkedCourierPos) instanceof CourierBlock.BE oldCourierBe)
-							oldCourierBe.removeSymbol(be.instance);
-					}
-					
-					be.instance = courierBe.addSymbolFromBlock(be, state);
-					be.linkedCourierPos = courierBe.getPos();
-					be.markDirty();
-				});
+				return ActionResult.SUCCESS;
 			}
-			return ActionResult.SUCCESS;
 		}
 		return super.onUse(state, world, pos, player, hit);
 	}
@@ -126,7 +109,7 @@ public class ControlSymbolBlock extends BlockWithEntity implements Attunable{
 		super.onStateReplaced(state, world, pos, newState, moved);
 	}
 	
-	private static @NotNull Optional<CourierBlock.BE> getNearestCourier(BlockPos pos, ServerWorld sw){
+	/*private static @NotNull Optional<CourierBlock.BE> getNearestCourier(BlockPos pos, ServerWorld sw){
 		return sw.getPointOfInterestStorage().getInCircle(
 						poiTy -> poiTy.matchesId(arcId("courier")),
 						pos,
@@ -137,6 +120,10 @@ public class ControlSymbolBlock extends BlockWithEntity implements Attunable{
 				.map(PointOfInterest::getPos)
 				.flatMap(p -> Optional.ofNullable(sw.getBlockEntity(p)))
 				.flatMap(be -> be instanceof CourierBlock.BE c ? Optional.of(c) : Optional.empty());
+	}*/
+	
+	public boolean canAttune(World world, BlockPos pos){
+		return true;
 	}
 	
 	public Set<BlockPos> getTargets(World world, BlockPos pos){
@@ -161,14 +148,22 @@ public class ControlSymbolBlock extends BlockWithEntity implements Attunable{
 			if(!Objects.equals(be.linkedCourierPos, targetPos))
 				return false;
 			// courierBe here is the old courier
-			courierBe.removeSymbol(be.instance);
-			be.instance = null;
-			be.linkedCourierPos = null;
+			disconnect(be, courierBe);
 		}else{
-			// agonising suffering
-			// disconnect from the old...
+			// disconnect from the old first
+			if(be.linkedCourierPos != null && world.getBlockEntity(be.linkedCourierPos) instanceof CourierBlock.BE oldCourierBe)
+				disconnect(be, oldCourierBe);
+			be.instance = courierBe.addSymbolFromBlock(be, world.getBlockState(pos));
+			be.linkedCourierPos = courierBe.getPos();
+			be.markDirty();
 		}
 		return true;
+	}
+	
+	private static void disconnect(BE be, CourierBlock.BE courierBe){
+		courierBe.removeSymbol(be.instance);
+		be.instance = null;
+		be.linkedCourierPos = null;
 	}
 	
 	public static class BE extends BlockEntity{

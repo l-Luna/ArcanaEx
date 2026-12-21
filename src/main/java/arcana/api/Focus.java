@@ -3,6 +3,9 @@ package arcana.api;
 import arcana.aspects.AspectMap;
 import arcana.aspects.ScaledAspectMap;
 import arcana.items.WandItem;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
+import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
@@ -15,8 +18,6 @@ import org.jetbrains.annotations.Nullable;
  * @see arcana.items.FocusItem
  */
 public interface Focus{
-	
-	// TODO: could be enforced better?
 	
 	default ScaledAspectMap castCost(@Nullable ItemStack wand, ItemStack focus, PlayerEntity user){
 		return new ScaledAspectMap(deciCastCost(wand, focus, user), 0.1f);
@@ -43,6 +44,9 @@ public interface Focus{
 	default void startContinuousCast(ContinuousCastContext ccc){}
 	default void tickContinuousCast(ContinuousCastContext ccc){}
 	default void endContinuousCast(ContinuousCastContext ccc){}
+	
+	@Environment(EnvType.CLIENT)
+	default void heldRender(ItemStack wandStack, ItemStack focusStack, WorldRenderContext ctx){}
 	
 	final class ContinuousCastContext{
 		public final ItemStack wand;

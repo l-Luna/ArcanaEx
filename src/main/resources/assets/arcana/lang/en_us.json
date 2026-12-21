@@ -918,6 +918,15 @@
       "pass": "Something passes over you...",
       "frail": "Your strength gives out..."
     },
+    "configure_focus": {
+      "attune": {
+        "start": "Selected {}",
+        "start_fail": "Cannot select {}",
+        "connect": "Attuned {} to {}",
+        "disconnect": "Unattuned {} from {}",
+        "fail": "Cannot attune {} with {}"
+      }
+    },
     "research_toast": "Research Unlocked!",
     "addendum_toast": "Addendum Unlocked!"
   },

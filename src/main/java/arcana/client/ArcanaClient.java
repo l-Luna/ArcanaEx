@@ -104,6 +104,7 @@ public final class ArcanaClient implements ClientModInitializer{
 		});
 		
 		WorldRenderEvents.START.register(ZoneEffects::onFrameStart);
+		WorldRenderEvents.AFTER_ENTITIES.register(HeldFocusRenderer::render);
 		WorldRenderEvents.LAST.register(NodeRenderer::render);
 		WorldRenderEvents.LAST.register(FollowMeTargetRenderer::render);
 		WorldRenderEvents.BEFORE_BLOCK_OUTLINE.register((ctx1, hit) -> {

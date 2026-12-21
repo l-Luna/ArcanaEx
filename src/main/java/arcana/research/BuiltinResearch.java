@@ -69,17 +69,17 @@ public final class BuiltinResearch{
 			researcher.completeAddendum(projectingAddendum);
 			researcher.doSync();
 		}
-		if(player.getInventory().contains(ArcanaRegistry.CRIMSON_BLADE.getDefaultStack()) && !researcher.isAddendumComplete(crimsonBladeAddendum)){
+		if(player.getInventory().contains(stack -> stack.isOf(ArcanaRegistry.CRIMSON_BLADE)) && !researcher.isAddendumComplete(crimsonBladeAddendum)){
 			researcher.completeEntry(Research.getEntry(crimsonEquipmentEntry));
 			researcher.completeAddendum(crimsonBladeAddendum);
 			researcher.doSync();
 		}
-		if(player.getInventory().contains(ArcanaRegistry.CRIMSON_LONGBOW.getDefaultStack()) && !researcher.isAddendumComplete(crimsonLongbowAddendum)){
+		if(player.getInventory().contains(stack -> stack.isOf(ArcanaRegistry.CRIMSON_LONGBOW)) && !researcher.isAddendumComplete(crimsonLongbowAddendum)){
 			researcher.completeEntry(Research.getEntry(crimsonEquipmentEntry));
 			researcher.completeAddendum(crimsonLongbowAddendum);
 			researcher.doSync();
 		}
-		if(player.getInventory().contains(ArcanaRegistry.CRIMSON_LEECH.getDefaultStack()) && !researcher.isAddendumComplete(crimsonLeechAddendum)){
+		if(player.getInventory().contains(stack -> stack.isOf(ArcanaRegistry.CRIMSON_LEECH)) && !researcher.isAddendumComplete(crimsonLeechAddendum)){
 			researcher.completeEntry(Research.getEntry(crimsonEquipmentEntry));
 			researcher.completeAddendum(crimsonLeechAddendum);
 			researcher.doSync();

@@ -51,7 +51,7 @@ public class ConfigureFocusItem extends FocusItem{
 			case ATTUNE -> {
 				AttuneState attState = focus.get(ArcanaDataComponents.CONFIGURE_FOCUS_ATTUNE_STATE);
 				if(attState == null){
-					if(blockState.getBlock() instanceof Attunable attunable && attunable.canAttune(world, pos)){
+					if(blockState.getBlock() instanceof Attunable attunable && attunable.supportsAttunement(world, pos)){
 						focus.set(ArcanaDataComponents.CONFIGURE_FOCUS_ATTUNE_STATE, new AttuneState(GlobalPos.create(world.getRegistryKey(), pos), blockState));
 						success = true;
 					}
@@ -72,16 +72,13 @@ public class ConfigureFocusItem extends FocusItem{
 				}
 			}
 			case DETUNE -> {
-				success = detuneRotate(ctx);
+			
 			}
 			case DIFFUSE -> {
 			
 			}
 			case CONFUSE -> {
-			
-			}
-			default -> {
-				// space intentionally left empty
+				success = tryRotate(ctx);
 			}
 		}
 		
@@ -94,7 +91,7 @@ public class ConfigureFocusItem extends FocusItem{
 		return ActionResult.PASS;
 	}
 	
-	private boolean detuneRotate(ItemUsageContext ctx){
+	private boolean tryRotate(ItemUsageContext ctx){
 		BlockPos pos = ctx.getBlockPos();
 		World world = ctx.getWorld();
 		BlockState state = world.getBlockState(pos);

@@ -9,7 +9,7 @@ import java.util.Set;
 // implemented on blocks that are valid targets for attune/detune
 public interface Attunable{
 	
-	boolean canAttune(World world, BlockPos pos);
+	boolean supportsAttunement(World world, BlockPos pos);
 	Set<BlockPos> getTargets(World world, BlockPos pos);
 	Set<BlockPos> suggestTargets(World world, BlockPos pos);
 	boolean hasMultiTarget(World world, BlockPos pos);

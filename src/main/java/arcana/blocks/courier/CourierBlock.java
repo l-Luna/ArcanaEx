@@ -1,6 +1,7 @@
 package arcana.blocks.courier;
 
 import arcana.ArcanaRegistry;
+import arcana.api.Attunable;
 import arcana.blocks.courier.SymbolConfig.SymbolDirection;
 import arcana.blocks.courier.symbols.EmptySymbolStorage;
 import com.mojang.serialization.MapCodec;
@@ -15,6 +16,7 @@ import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.block.entity.BlockEntityTicker;
 import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.entity.ItemEntity;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtElement;
@@ -32,8 +34,10 @@ import net.minecraft.world.event.GameEvent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
+import java.util.stream.Collectors;
 
-public class CourierBlock extends BlockWithEntity{
+public class CourierBlock extends BlockWithEntity implements Attunable{
 	
 	private static final int STATE_TIME = 14;
 	
@@ -60,9 +64,43 @@ public class CourierBlock extends BlockWithEntity{
 	}
 	
 	protected void onStateReplaced(BlockState state, World world, BlockPos pos, BlockState newState, boolean moved){
-		super.onStateReplaced(state, world, pos, newState, moved);
 		if(!state.isOf(newState.getBlock()) && world.getBlockEntity(pos) instanceof BE be)
 			be.onRemoved();
+		super.onStateReplaced(state, world, pos, newState, moved);
+	}
+	
+	public boolean supportsAttunement(World world, BlockPos pos){
+		return true;
+	}
+	
+	public Set<BlockPos> getTargets(World world, BlockPos pos){
+		if(world.getBlockEntity(pos) instanceof BE be)
+			return be.getSymbols().stream().map(x -> x.pos).collect(Collectors.toSet());
+		return Set.of();
+	}
+	
+	public Set<BlockPos> suggestTargets(World world, BlockPos pos){
+		return Set.of();
+	}
+	
+	public boolean hasMultiTarget(World world, BlockPos pos){
+		return true;
+	}
+	
+	public boolean attuneTo(World world, BlockPos pos, BlockPos targetPos, PlayerEntity player, boolean disconnect){
+		if(!(world.getBlockEntity(pos) instanceof BE be) || !(world.getBlockEntity(targetPos) instanceof ControlSymbolBlock.BE symbolBe))
+			return false;
+		
+		if(disconnect){
+			if(symbolBe.linkedCourierPos == null || !symbolBe.linkedCourierPos.equals(pos))
+				return false;
+			symbolBe.disconnect();
+		}else{
+			if(symbolBe.linkedCourierPos != null && !symbolBe.linkedCourierPos.equals(pos))
+				symbolBe.disconnect();
+			symbolBe.connect(be);
+		}
+		return true;
 	}
 	
 	public static class BE extends BlockEntity{
@@ -360,10 +398,8 @@ public class CourierBlock extends BlockWithEntity{
 		private void loadDelayedSymbols(){
 			if(!delayedSymbols.isEmpty()){
 				for(BlockPos blockPos : delayedSymbols)
-					if(world.getBlockEntity(blockPos) instanceof ControlSymbolBlock.BE symbolBe){
-						symbolBe.instance = addSymbolFromBlock(symbolBe, world.getBlockState(blockPos));
-						symbolBe.linkedCourierPos = pos;
-					}
+					if(world.getBlockEntity(blockPos) instanceof ControlSymbolBlock.BE symbolBe)
+						symbolBe.connect(this);
 				delayedSymbols.clear();
 				markDirtyAndSync();
 			}
@@ -387,12 +423,10 @@ public class CourierBlock extends BlockWithEntity{
 		}
 		
 		private void onRemoved(){
+			currentTransfer = null;
 			for(SymbolInstance symbol : symbols)
-				if(world.getBlockEntity(symbol.pos) instanceof ControlSymbolBlock.BE symbolBe){
-					symbolBe.instance = null;
-					symbolBe.linkedCourierPos = null;
-					symbolBe.markDirty();
-				}
+				if(world.getBlockEntity(symbol.pos) instanceof ControlSymbolBlock.BE symbolBe)
+					symbolBe.disconnect();
 		}
 		
 		//

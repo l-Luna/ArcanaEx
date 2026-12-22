@@ -109,20 +109,7 @@ public class ControlSymbolBlock extends BlockWithEntity implements Attunable{
 		super.onStateReplaced(state, world, pos, newState, moved);
 	}
 	
-	/*private static @NotNull Optional<CourierBlock.BE> getNearestCourier(BlockPos pos, ServerWorld sw){
-		return sw.getPointOfInterestStorage().getInCircle(
-						poiTy -> poiTy.matchesId(arcId("courier")),
-						pos,
-						24,
-						PointOfInterestStorage.OccupationStatus.ANY
-				)
-				.min(Comparator.comparing(it -> it.getPos().getSquaredDistance(pos)))
-				.map(PointOfInterest::getPos)
-				.flatMap(p -> Optional.ofNullable(sw.getBlockEntity(p)))
-				.flatMap(be -> be instanceof CourierBlock.BE c ? Optional.of(c) : Optional.empty());
-	}*/
-	
-	public boolean canAttune(World world, BlockPos pos){
+	public boolean supportsAttunement(World world, BlockPos pos){
 		return true;
 	}
 	
@@ -140,30 +127,16 @@ public class ControlSymbolBlock extends BlockWithEntity implements Attunable{
 	}
 	
 	public boolean attuneTo(World world, BlockPos pos, BlockPos targetPos, PlayerEntity player, boolean disconnect){
-		// old connect logic goes here
 		if(!(world.getBlockEntity(pos) instanceof BE be) || !(world.getBlockEntity(targetPos) instanceof CourierBlock.BE courierBe))
 			return false;
 		
 		if(disconnect){
 			if(!Objects.equals(be.linkedCourierPos, targetPos))
 				return false;
-			// courierBe here is the old courier
-			disconnect(be, courierBe);
-		}else{
-			// disconnect from the old first
-			if(be.linkedCourierPos != null && world.getBlockEntity(be.linkedCourierPos) instanceof CourierBlock.BE oldCourierBe)
-				disconnect(be, oldCourierBe);
-			be.instance = courierBe.addSymbolFromBlock(be, world.getBlockState(pos));
-			be.linkedCourierPos = courierBe.getPos();
-			be.markDirty();
-		}
+			be.disconnect();
+		}else
+			be.connect(courierBe);
 		return true;
-	}
-	
-	private static void disconnect(BE be, CourierBlock.BE courierBe){
-		courierBe.removeSymbol(be.instance);
-		be.instance = null;
-		be.linkedCourierPos = null;
 	}
 	
 	public static class BE extends BlockEntity{
@@ -184,9 +157,27 @@ public class ControlSymbolBlock extends BlockWithEntity implements Attunable{
 			config.forceful = true;
 		}
 		
-		public void onRemoved(){
+		public void disconnect(){
 			if(linkedCourierPos != null && world.getBlockEntity(linkedCourierPos) instanceof CourierBlock.BE courierBe)
 				courierBe.removeSymbol(instance);
+			instance = null;
+			linkedCourierPos = null;
+			markDirtyAndSync();
+		}
+		
+		public void connect(CourierBlock.BE courierBe){
+			if(linkedCourierPos != null){
+				if(linkedCourierPos.equals(courierBe.getPos()))
+					return;
+				disconnect();
+			}
+			instance = courierBe.addSymbolFromBlock(this, world.getBlockState(pos));
+			linkedCourierPos = courierBe.getPos();
+			markDirtyAndSync();
+		}
+		
+		public void onRemoved(){
+			disconnect();
 		}
 		
 		protected void writeNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registryLookup){

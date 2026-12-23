@@ -96,7 +96,10 @@
   },
 
   // Keybindings
-  "key.arcana.swap_focus": "Swap Focus",
+  "key.category.arcana": "Arcana",
+  "key.arcana": {
+    "fine_tune": "Fine-Tune Item"
+  },
 
   // Aspects
   "aspect.arcana": {
@@ -920,11 +923,28 @@
     },
     "configure_focus": {
       "attune": {
+        ".": "Attune",
         "start": "Selected {}",
         "start_fail": "Cannot select {}",
         "connect": "Attuned {} to {}",
         "disconnect": "Unattuned {} from {}",
         "fail": "Cannot attune {} with {}"
+      },
+      "detune": {
+        ".": "Detune",
+        "connect": "Attuned {} to all targets",
+        "disconnect": "Unattuned {} from all targets",
+        "cycle": "Cycled {}'s attuned target",
+        "fail": "Cannot attune {} to any targets"
+      },
+      "diffuse": {
+        ".": "Diffuse",
+        "fail": "Cannot diffuse {}"
+      },
+      "confuse": {
+        ".": "Confuse",
+        "rotate": "Rotated {}",
+        "fail": "Cannot confuse {}"
       }
     },
     "research_toast": "Research Unlocked!",

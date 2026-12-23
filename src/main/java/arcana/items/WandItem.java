@@ -18,7 +18,6 @@ import dev.emi.trinkets.api.SlotReference;
 import dev.emi.trinkets.api.TrinketsApi;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.fabricmc.fabric.api.item.v1.FabricItem;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.client.MinecraftClient;
@@ -40,12 +39,13 @@ import net.minecraft.world.World;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
-public class WandItem extends Item implements FabricItem, WarpingItem, CustomCreativePresentationItem{
+public class WandItem extends Item implements WarpingItem, CustomCreativePresentationItem, FineTunableItem{
 	
 	public WandItem(Item.Settings settings){
 		super(settings.component(ArcanaDataComponents.WAND_DATA, WandDataComponent.createDefault()));
@@ -295,6 +295,26 @@ public class WandItem extends Item implements FabricItem, WarpingItem, CustomCre
 	public int getItemBarStep(ItemStack stack){
 		ItemStack focusStack = focusFrom(stack);
 		return focusStack.getMaxDamage() > 0 ? Math.round(13 - focusStack.getDamage() * 13f / focusStack.getMaxDamage()) : 0;
+	}
+	
+	public List<Option> getOptions(ItemStack stack){
+		ItemStack focusStack = focusFrom(stack);
+		if(focusStack.getItem() instanceof FineTunableItem fii){
+			// rebuild the choice list to propagate into the focus item
+			List<Option> newOptions = new ArrayList<>();
+			for(Option option : fii.getOptions(focusStack)){
+				List<Choice> newChoices = new ArrayList<>(option.choices().size());
+				for(Choice choice : option.choices())
+					newChoices.add(new Choice(
+							choice.icon(),
+							choice.name(),
+							wandStack -> updateFocus(wandStack, choice.apply())
+					));
+				newOptions.add(new Option(newChoices, option.current()));
+			}
+			return newOptions;
+		}
+		return List.of();
 	}
 	
 	// TODO: cleanup, most of these are fairly redundant

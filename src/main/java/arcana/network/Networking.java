@@ -26,6 +26,7 @@ public final class Networking{
 		context.register(PkScreenRequest.class);
 		
 		context.register(PkSwapFocus.class);
+		context.register(PkFineTune.class);
 		context.register(PkEntityStatusEx.class);
 		context.register(PkTriggerWarpEvent.class);
 		

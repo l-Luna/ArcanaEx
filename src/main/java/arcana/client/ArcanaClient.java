@@ -23,6 +23,7 @@ import arcana.fluids.ArcanaFluid;
 import arcana.items.MagicMirrorTooltipData;
 import arcana.items.components.ArcanaDataComponents;
 import arcana.items.components.StorageMapComponent;
+import arcana.items.foci.attune_detune.ConfigureMode;
 import arcana.network.PkModifyPins;
 import arcana.network.PkTryAdvance;
 import arcana.research.*;
@@ -84,6 +85,8 @@ public final class ArcanaClient implements ClientModInitializer{
 	public void onInitializeClient(){
 		Arcana.CONFIG.registerCallback(config -> TextSectionRenderer.clearCache());
 		
+		ArcanaInputs.setup();
+		
 		TooltipComponentCallback.EVENT.register(data ->
 				data instanceof ItemAspectsTooltipData(List<AspectStack> aspects, TooltipData inner)
 						? new ItemAspectsTooltipComponent(aspects, dataToComponent(inner))
@@ -113,6 +116,7 @@ public final class ArcanaClient implements ClientModInitializer{
 		});
 		HudRenderCallback.EVENT.register(FocusSwitcherRenderer::renderHud);
 		HudRenderCallback.EVENT.register(HudRenderer::renderHud);
+		HudRenderCallback.EVENT.register(FineTuneHudRenderer::renderHud);
 		HudRenderCallback.EVENT.register(RunicShieldingRenderer::renderOverlay);
 		ClientTickEvents.START_CLIENT_TICK.register(FocusSwitcherRenderer::tick);
 		
@@ -176,6 +180,8 @@ public final class ArcanaClient implements ClientModInitializer{
 				-> e == null ? 0 : e.isUsingItem() && e.getActiveItem() == stack ? 1 : 0);
 		ModelPredicateProviderRegistry.register(ArcanaRegistry.HOLDING_JUG, arcId("empty"), (stack, w, e, s)
 				-> stack.getOrDefault(ArcanaDataComponents.HOLDING_JUG_CONTENTS, StorageMapComponent.DEFAULT).stored().isEmpty() ? 1 : 0);
+		ModelPredicateProviderRegistry.register(ArcanaRegistry.ATTUNE_DETUNE_FOCUS, arcId("mode"), (stack, w, e, s)
+				-> stack.getOrDefault(ArcanaDataComponents.CONFIGURE_FOCUS_MODE, ConfigureMode.ATTUNE).ordinal() * 0.1f);
 		
 		HandledScreens.register(ArcanaRegistry.ARCANE_CRAFTING_SCREEN_HANDLER, ArcaneCraftingScreen::new);
 		HandledScreens.register(ArcanaRegistry.RESEARCH_TABLE_SCREEN_HANDLER, ResearchTableScreen::new);

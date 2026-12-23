@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "arcana:item/attune_detune_focus"
+    "layer0": "arcana:item/attune_detune_focus/diffuse"
   }
 }

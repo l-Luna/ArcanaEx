@@ -1,7 +1,7 @@
 package arcana.blocks.courier;
 
 import arcana.ArcanaRegistry;
-import arcana.api.Attunable;
+import arcana.api.AttunableBlock;
 import arcana.blocks.courier.SymbolConfig.SymbolDirection;
 import arcana.blocks.courier.symbols.EmptySymbolStorage;
 import com.mojang.serialization.MapCodec;
@@ -34,10 +34,8 @@ import net.minecraft.world.event.GameEvent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
-import java.util.Set;
-import java.util.stream.Collectors;
 
-public class CourierBlock extends BlockWithEntity implements Attunable{
+public class CourierBlock extends BlockWithEntity implements AttunableBlock{
 	
 	private static final int STATE_TIME = 14;
 	
@@ -73,14 +71,12 @@ public class CourierBlock extends BlockWithEntity implements Attunable{
 		return true;
 	}
 	
-	public Set<BlockPos> getTargets(World world, BlockPos pos){
-		if(world.getBlockEntity(pos) instanceof BE be)
-			return be.getSymbols().stream().map(x -> x.pos).collect(Collectors.toSet());
-		return Set.of();
+	public List<BlockPos> getTargets(World world, BlockPos pos){
+		return world.getBlockEntity(pos) instanceof BE be ? be.getSymbols().stream().map(x -> x.pos).toList() : List.of();
 	}
 	
-	public Set<BlockPos> suggestTargets(World world, BlockPos pos){
-		return Set.of();
+	public List<BlockPos> suggestTargets(World world, BlockPos pos){
+		return List.of();
 	}
 	
 	public boolean hasMultiTarget(World world, BlockPos pos){

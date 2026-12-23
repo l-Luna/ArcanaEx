@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "arcana:item/attune_detune_focus/attune"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "arcana:mode": 0
+      },
+      "model": "arcana:item/attune_detune_focus/attune"
+    },
+    {
+      "predicate": {
+        "arcana:mode": 0.1
+      },
+      "model": "arcana:item/attune_detune_focus/detune"
+    },
+    {
+      "predicate": {
+        "arcana:mode": 0.2
+      },
+      "model": "arcana:item/attune_detune_focus/diffuse"
+    },
+    {
+      "predicate": {
+        "arcana:mode": 0.3
+      },
+      "model": "arcana:item/attune_detune_focus/confuse"
+    }
+  ]
+}

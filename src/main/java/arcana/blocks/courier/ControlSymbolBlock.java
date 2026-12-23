@@ -1,7 +1,7 @@
 package arcana.blocks.courier;
 
 import arcana.ArcanaRegistry;
-import arcana.api.Attunable;
+import arcana.api.AttunableBlock;
 import arcana.blocks.courier.SymbolConfig.SymbolDirection;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -31,11 +31,11 @@ import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import java.util.Set;
 
-public class ControlSymbolBlock extends BlockWithEntity implements Attunable{
+public class ControlSymbolBlock extends BlockWithEntity implements AttunableBlock{
 	
 	private static final MapCodec<ControlSymbolBlock> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
 			createSettingsCodec(),
@@ -113,13 +113,13 @@ public class ControlSymbolBlock extends BlockWithEntity implements Attunable{
 		return true;
 	}
 	
-	public Set<BlockPos> getTargets(World world, BlockPos pos){
-		return world.getBlockEntity(pos) instanceof BE be && be.linkedCourierPos != null ? Set.of(be.linkedCourierPos) : Set.of();
+	public List<BlockPos> getTargets(World world, BlockPos pos){
+		return world.getBlockEntity(pos) instanceof BE be && be.linkedCourierPos != null ? List.of(be.linkedCourierPos) : List.of();
 	}
 	
-	public Set<BlockPos> suggestTargets(World world, BlockPos pos){
+	public List<BlockPos> suggestTargets(World world, BlockPos pos){
 		// how to suggest these on client? or do we just send it
-		return Set.of();
+		return List.of();
 	}
 	
 	public boolean hasMultiTarget(World world, BlockPos pos){

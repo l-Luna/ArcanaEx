@@ -172,6 +172,7 @@ public final class ArcanaModelProvider extends FabricModelProvider{
 		noAutoGen.add(SILVERLEAF_SAPLING.asItem());
 		noAutoGen.add(SILVERWOOD_BULB.asItem());
 		noAutoGen.add(GREATWOOD_BULB.asItem());
+		noAutoGen.add(ATTUNE_DETUNE_FOCUS);
 		
 		itemGen.register(NITOR.asItem(), Models.GENERATED);
 		itemGen.register(MAGIC_MIRROR.asItem(), Models.GENERATED);

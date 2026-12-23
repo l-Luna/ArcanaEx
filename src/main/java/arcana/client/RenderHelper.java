@@ -122,12 +122,12 @@ public class RenderHelper{
 		// unnecessary for arcanum, but
 	}
 	
-	public static void renderIcon(DrawContext matrices, Icon icon, int x, int y, int zOffset){
-		renderIcon(matrices, icon, x, y, zOffset, 1, 1);
+	public static void renderIcon(DrawContext ctx, Icon icon, int x, int y, int zOffset){
+		renderIcon(ctx, icon, x, y, zOffset, 1, 1);
 	}
 	
-	public static void renderIcon(DrawContext matrices, Icon icon, int x, int y, int zOffset, float itemZoom, int frames){
-		renderIcon(matrices, icon, x, y, zOffset, itemZoom, frames, 1, 1, 1, 1);
+	public static void renderIcon(DrawContext ctx, Icon icon, int x, int y, int zOffset, float itemZoom, int frames){
+		renderIcon(ctx, icon, x, y, zOffset, itemZoom, frames, 1, 1, 1, 1);
 	}
 	
 	public static void renderIcon(DrawContext ctx, Icon icon, int x, int y, int zOffset, float itemZoom, int frames, float r, float g, float b, float a){

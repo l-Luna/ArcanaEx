@@ -26,7 +26,7 @@ public class WardFocusItem extends FocusItem{
 		return AspectMap.fromAspectStacks(new AspectStack(Aspects.ORDER, 65), new AspectStack(Aspects.ORDER, 45));
 	}
 	
-	public ActionResult castOnBlock(ItemUsageContext ctx){
+	public ActionResult castOnBlock(ItemStack wand, ItemStack focus, ItemUsageContext ctx){
 		BlockPos pos = ctx.getBlockPos();
 		World w = ctx.getWorld();
 		boolean willWard = !WardedChunk.isWarded(w, pos);

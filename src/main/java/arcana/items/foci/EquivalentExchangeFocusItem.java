@@ -63,7 +63,7 @@ public class EquivalentExchangeFocusItem extends FocusItem{
 		return AspectMap.fromAspectStacks(new AspectStack(Aspects.ORDER, amount), new AspectStack(Aspects.ENTROPY, amount));
 	}
 	
-	public ActionResult castOnBlock(ItemUsageContext ctx){
+	public ActionResult castOnBlock(ItemStack wand, ItemStack focus, ItemUsageContext ctx){
 		PlayerEntity player = ctx.getPlayer();
 		BlockPos pos = ctx.getBlockPos();
 		World world = ctx.getWorld();

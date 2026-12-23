@@ -38,7 +38,7 @@ public class FireFocusItem extends FocusItem{
 		return AspectMap.fromAspectStack(new AspectStack(Aspects.FIRE, 3));
 	}
 	
-	public ActionResult castOnBlock(ItemUsageContext ctx){
+	public ActionResult castOnBlock(ItemStack wand, ItemStack focus, ItemUsageContext ctx){
 		// from FlintAndSteelItem
 		// can't just use `Items.FLINT_AND_STEEL.useOnBlock(ctx)` since it damages the item
 		// TODO: use a dummy item context with a fake stack?

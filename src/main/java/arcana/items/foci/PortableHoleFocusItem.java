@@ -28,7 +28,7 @@ public class PortableHoleFocusItem extends FocusItem{
 		return AspectMap.fromAspectStacks(new AspectStack(Aspects.ENTROPY, 100), new AspectStack(Aspects.ORDER, 55));
 	}
 	
-	public ActionResult castOnBlock(ItemUsageContext ctx){
+	public ActionResult castOnBlock(ItemStack wand, ItemStack focus, ItemUsageContext ctx){
 		ItemStack wandStack = ctx.getStack();
 		// requires better than an iron cap
 		int complexity = WandItem.focusComplexity(wandStack);

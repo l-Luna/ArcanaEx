@@ -11,8 +11,11 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemUsageContext;
 import net.minecraft.nbt.NbtCompound;
+import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
 
 /**
  * @see arcana.items.FocusItem
@@ -44,6 +47,8 @@ public interface Focus{
 	default void startContinuousCast(ContinuousCastContext ccc){}
 	default void tickContinuousCast(ContinuousCastContext ccc){}
 	default void endContinuousCast(ContinuousCastContext ccc){}
+	
+	default void appendWandTooltip(ItemStack stack, List<Text> tooltip){}
 	
 	@Environment(EnvType.CLIENT)
 	default void heldRender(ItemStack wandStack, ItemStack focusStack, WorldRenderContext ctx){}

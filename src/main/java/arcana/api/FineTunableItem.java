@@ -13,7 +13,7 @@ import java.util.function.Consumer;
 public interface FineTunableItem{
 
 	record Choice(Icon icon, Text name, Consumer<ItemStack> apply){}
-	record Option(List<Choice> choices, int current){}
+	record Option(String key, List<Choice> choices, int current){}
 	
 	List<Option> getOptions(ItemStack stack);
 	

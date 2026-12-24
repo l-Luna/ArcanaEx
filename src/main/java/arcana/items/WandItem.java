@@ -240,6 +240,7 @@ public class WandItem extends Item implements WarpingItem, CustomCreativePresent
 		PlayerEntity player = MinecraftClient.getInstance().player;
 		if(focusStack.getItem() instanceof FocusItem fi){
 			tooltip.add(fi.nameForTooltip(focusStack));
+			fi.appendWandTooltip(focusStack, tooltip);
 			ScaledAspectMap cost = fi.castCost(stack, focusStack, player);
 			cost.multiply(aspect -> costMultiplier(aspect, stack, player));
 			tooltip.add(costText(cost));
@@ -310,7 +311,7 @@ public class WandItem extends Item implements WarpingItem, CustomCreativePresent
 							choice.name(),
 							wandStack -> updateFocus(wandStack, choice.apply())
 					));
-				newOptions.add(new Option(newChoices, option.current()));
+				newOptions.add(new Option(option.key(), newChoices, option.current()));
 			}
 			return newOptions;
 		}

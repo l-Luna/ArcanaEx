@@ -19,6 +19,7 @@ import net.minecraft.client.render.WorldRenderer;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemUsageContext;
+import net.minecraft.item.tooltip.TooltipType;
 import net.minecraft.text.MutableText;
 import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
@@ -31,17 +32,25 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.Locale;
 
 public class ConfigureFocusItem extends FocusItem implements FineTunableItem{
 	
 	private final List<Choice> MODE_CHOICES = Arrays.stream(ConfigureMode.values()).map(mode -> new Choice(
 			new Icon(Util.make(getDefaultStack(), stack -> stack.set(ArcanaDataComponents.CONFIGURE_FOCUS_MODE, mode))),
-			Text.translatable("message.arcana.configure_focus." + mode.name().toLowerCase(Locale.ROOT)),
+			mode.locName(),
 			stack -> stack.set(ArcanaDataComponents.CONFIGURE_FOCUS_MODE, mode))).toList();
 	
 	public ConfigureFocusItem(Settings settings){
 		super(settings);
+	}
+	
+	public void appendTooltip(ItemStack stack, TooltipContext ctx, List<Text> tooltip, TooltipType type){
+		tooltip.add(Text.translatable("tooltip.arcana.mode", modeFrom(stack).locName().formatted(Formatting.AQUA)).formatted(Formatting.GRAY));
+		super.appendTooltip(stack, ctx, tooltip, type);
+	}
+	
+	public void appendWandTooltip(ItemStack stack, List<Text> tooltip){
+		tooltip.add(Text.translatable("tooltip.arcana.mode", modeFrom(stack).locName().formatted(Formatting.AQUA)).formatted(Formatting.GRAY));
 	}
 	
 	public AspectMap deciCastCost(@Nullable ItemStack wand, ItemStack focus, PlayerEntity user){
@@ -161,7 +170,7 @@ public class ConfigureFocusItem extends FocusItem implements FineTunableItem{
 	}
 	
 	public List<Option> getOptions(ItemStack stack){
-		return List.of(new Option(MODE_CHOICES, modeFrom(stack).ordinal()));
+		return List.of(new Option("tooltip.arcana.mode", MODE_CHOICES, modeFrom(stack).ordinal()));
 	}
 	
 	private static ConfigureMode modeFrom(ItemStack stack){

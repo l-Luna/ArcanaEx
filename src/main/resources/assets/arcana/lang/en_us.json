@@ -767,6 +767,7 @@
     },
     "unarmed_damage": "+{} Unarmed Damage",
     "radius": "Radius: {}",
+    "mode": "Mode: {}",
     "fragile": "Fragile",
     "warping": "Warping {}"
   },

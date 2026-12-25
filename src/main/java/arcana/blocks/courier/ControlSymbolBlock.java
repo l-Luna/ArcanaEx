@@ -109,6 +109,12 @@ public class ControlSymbolBlock extends BlockWithEntity implements AttunableBloc
 		super.onStateReplaced(state, world, pos, newState, moved);
 	}
 	
+	protected void neighborUpdate(BlockState state, World world, BlockPos pos, Block sourceBlock, BlockPos sourcePos, boolean notify){
+		super.neighborUpdate(state, world, pos, sourceBlock, sourcePos, notify);
+		if(world.getBlockEntity(pos) instanceof BE be && be.linkedCourierPos != null && world.getBlockEntity(be.linkedCourierPos) instanceof CourierBlock.BE courierBe)
+			courierBe.revalidateSymbol(be);
+	}
+	
 	public boolean supportsAttunement(World world, BlockPos pos){
 		return true;
 	}
@@ -157,6 +163,10 @@ public class ControlSymbolBlock extends BlockWithEntity implements AttunableBloc
 			config.forceful = true;
 		}
 		
+		public SymbolContext createContext(){
+			return new SymbolContext(world, getCachedState().get(FACING), relativeVolume.offset(pos.getX(), pos.getY(), pos.getZ()));
+		}
+		
 		public void disconnect(){
 			if(linkedCourierPos != null && world.getBlockEntity(linkedCourierPos) instanceof CourierBlock.BE courierBe)
 				courierBe.removeSymbol(instance);
@@ -171,7 +181,7 @@ public class ControlSymbolBlock extends BlockWithEntity implements AttunableBloc
 					return;
 				disconnect();
 			}
-			instance = courierBe.addSymbolFromBlock(this, world.getBlockState(pos));
+			instance = courierBe.addSymbolFromBlock(this);
 			linkedCourierPos = courierBe.getPos();
 			markDirtyAndSync();
 		}

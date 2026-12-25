@@ -4,7 +4,7 @@ import arcana.Arcana;
 import arcana.ArcanaRegistry;
 import arcana.api.AttunableBlock;
 import arcana.blocks.courier.SymbolConfig.SymbolDirection;
-import arcana.blocks.courier.symbols.EmptySymbolStorage;
+import arcana.blocks.courier.symbols.MissingSymbolStorage;
 import com.mojang.serialization.MapCodec;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
@@ -136,12 +136,12 @@ public class CourierBlock extends BlockWithEntity implements AttunableBlock{
 			return currentTransfer;
 		}
 		
-		public SymbolInstance addSymbolFromBlock(ControlSymbolBlock.BE symbolBe, BlockState symbolState){
+		public SymbolInstance addSymbolFromBlock(ControlSymbolBlock.BE symbolBe){
 			BlockPos pos = symbolBe.getPos();
 			SymbolInstance symInst = new SymbolInstance();
 			symInst.pos = pos;
-			SymbolStorage storage = symbolBe.symbolType.storage().apply(new SymbolContext(world, symbolState.get(ControlSymbolBlock.FACING), symbolBe.relativeVolume.offset(pos.getX(), pos.getY(), pos.getZ())));
-			symInst.storage = storage != null ? storage : new EmptySymbolStorage();
+			SymbolStorage storage = symbolBe.symbolType.storage().apply(symbolBe.createContext());
+			symInst.storage = storage != null ? storage : new MissingSymbolStorage();
 			symInst.config = symbolBe.config;
 			symInst.lastVersion = -1;
 			addSymbol(symInst);
@@ -163,38 +163,57 @@ public class CourierBlock extends BlockWithEntity implements AttunableBlock{
 			markDirtyAndSync();
 		}
 		
+		public void revalidateSymbol(ControlSymbolBlock.BE symbolBe){
+			SymbolContext ctx = symbolBe.createContext();
+			if(!symbolBe.instance.storage.valid(ctx)){
+				// the updated symbol might be part of the current transfer & unable to finish it, so cancel it
+				// TODO: more precise check
+				if(currentTransfer != null && (currentTransfer.source() == symbolBe.instance || currentTransfer.sink() == symbolBe.instance)){
+					cancelTransfer();
+					markDirtyAndSync();
+				}
+				SymbolStorage newStorage = symbolBe.symbolType.storage().apply(ctx);
+				if(newStorage == null)
+					newStorage = new MissingSymbolStorage();
+				symbolBe.instance.storage = newStorage;
+				// mark this specific container as needing a recheck
+				symbolBe.instance.lastVersion = -1;
+				// no save data is modified (on the courier or symbol) so no need to mark dirty or resync here
+			}
+		}
+		
 		public void removeSymbol(SymbolInstance symbol){
 			symbols.remove(symbol);
 			sourceSymbols.remove(symbol);
 			sinkSymbols.remove(symbol);
 			
-			if(currentTransfer != null){
-				boolean pickedUp = state == CourierState.PICKUP || state == CourierState.MOVE_TO_SINK || state == CourierState.DROP;
-				// although it makes sense to allow finishing a transfer if the resource was already picked up,
-				// we can't actually load the source location properly in that case
-				if((currentTransfer.source() == symbol /*&& !pickedUp*/) || currentTransfer.sink() == symbol){
-					if(pickedUp){
-						ResourceAmount<?> stack = currentTransfer.stack();
-						if(stack.resource() instanceof ItemVariant iv){
-							long amount = stack.amount();
-							while(amount > 0){
-								BlockPos toPos = pos;
-								int dropped = (int)Math.min(amount, iv.toStack().getMaxCount());
-								ItemEntity entity = new ItemEntity(world, toPos.getX(), toPos.getY(), toPos.getZ(), iv.toStack(dropped));
-								world.spawnEntity(entity);
-								world.emitGameEvent(entity, GameEvent.ENTITY_PLACE, toPos);
-								amount -= dropped;
-							}
-						}
+			// although it makes sense to allow finishing a transfer if the resource was already picked up,
+			// we can't actually load the source location properly in that case
+			if(currentTransfer != null && (currentTransfer.source() == symbol || currentTransfer.sink() == symbol))
+				cancelTransfer();
+			
+			markDirtyAndSync();
+		}
+		
+		private void cancelTransfer(){
+			if(state == CourierState.PICKUP || state == CourierState.MOVE_TO_SINK || state == CourierState.DROP){
+				ResourceAmount<?> stack = currentTransfer.stack();
+				if(stack.resource() instanceof ItemVariant iv){
+					long amount = stack.amount();
+					while(amount > 0){
+						BlockPos toPos = pos;
+						int dropped = (int)Math.min(amount, iv.toStack().getMaxCount());
+						ItemEntity entity = new ItemEntity(world, toPos.getX(), toPos.getY(), toPos.getZ(), iv.toStack(dropped));
+						world.spawnEntity(entity);
+						world.emitGameEvent(entity, GameEvent.ENTITY_PLACE, toPos);
+						amount -= dropped;
 					}
-					
-					currentTransfer = null;
-					check();
-					state = currentTransfer != null ? CourierState.MOVE_TO_SOURCE : CourierState.SLEEP;
 				}
 			}
 			
-			markDirtyAndSync();
+			currentTransfer = null;
+			check();
+			state = currentTransfer != null ? CourierState.MOVE_TO_SOURCE : CourierState.SLEEP;
 		}
 		
 		public List<SymbolInstance> getSymbols(){
@@ -332,6 +351,9 @@ public class CourierBlock extends BlockWithEntity implements AttunableBlock{
 					case PICKUP -> state = CourierState.MOVE_TO_SINK;
 					case MOVE_TO_SINK -> state = CourierState.DROP;
 					case DROP -> {
+						// end the current transfer so that it can't be interrupted by e.g. block updates caused *by ending the transfer*
+						QueuedTransfer<?> currentTransfer = this.currentTransfer;
+						this.currentTransfer = null;
 						// try to insert
 						if(currentTransfer.stack().resource() instanceof ItemVariant iv){
 							long inserted = currentTransfer.sink().storage.insertItem((ResourceAmount<ItemVariant>)currentTransfer.stack(), false);

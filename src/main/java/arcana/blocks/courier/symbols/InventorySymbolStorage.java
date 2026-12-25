@@ -14,6 +14,7 @@ import net.minecraft.inventory.Inventory;
 import net.minecraft.inventory.InventoryChangedListener;
 import net.minecraft.inventory.SimpleInventory;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import org.jetbrains.annotations.Nullable;
 
@@ -48,6 +49,16 @@ public class InventorySymbolStorage implements SymbolStorage, InventoryChangedLi
 				return Optional.of(new InventorySymbolStorage(be, ctx.symbolFacing().getOpposite()));
 			return Optional.empty();
 		}).orElse(null);
+	}
+	
+	public boolean valid(SymbolContext ctx){
+		Optional<BlockPos> pos = ctx.getSingleBlock();
+		if(pos.isEmpty())
+			return false;
+		Inventory there = HopperBlockEntity.getInventoryAt(ctx.world(), pos.get());
+		// BE-based inventories almost always preserve identity
+		// while e.g. the composter inventory intentionally changes between blockstates
+		return there == inventory;
 	}
 	
 	public long version(){

@@ -1,5 +1,6 @@
 package arcana.blocks.courier.symbols;
 
+import arcana.blocks.courier.SymbolContext;
 import arcana.blocks.courier.SymbolStorage;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
@@ -7,7 +8,11 @@ import net.fabricmc.fabric.api.transfer.v1.storage.base.ResourceAmount;
 
 import java.util.List;
 
-public class EmptySymbolStorage implements SymbolStorage{
+public class MissingSymbolStorage implements SymbolStorage{
+	
+	public boolean valid(SymbolContext ctx){
+		return false;
+	}
 	
 	public long version(){
 		return 0;

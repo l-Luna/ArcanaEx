@@ -29,6 +29,8 @@ public interface SymbolStorage{
 		}
 	}
 	
+	boolean valid(SymbolContext ctx);
+	
 	long version();
 	
 	List<? extends ResourceHandle<ItemVariant>> getItems();

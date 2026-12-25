@@ -68,7 +68,7 @@ public class ConfigureFocusItem extends FocusItem implements FineTunableItem{
 		
 		boolean success = false;
 		Text notifyText = null;
-		MutableText blockName = Text.translatable(blockState.getBlock().getTranslationKey()).formatted(Formatting.WHITE);
+		MutableText blockName = Text.translatable(blockState.getBlock().getTranslationKey()).formatted(Formatting.AQUA);
 		
 		switch(mode){
 			case ATTUNE -> {

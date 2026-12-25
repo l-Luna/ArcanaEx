@@ -1,5 +1,6 @@
 package arcana.blocks.courier;
 
+import arcana.Arcana;
 import arcana.ArcanaRegistry;
 import arcana.api.AttunableBlock;
 import arcana.blocks.courier.SymbolConfig.SymbolDirection;
@@ -34,6 +35,7 @@ import net.minecraft.world.event.GameEvent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
 
 public class CourierBlock extends BlockWithEntity implements AttunableBlock{
 	
@@ -302,12 +304,13 @@ public class CourierBlock extends BlockWithEntity implements AttunableBlock{
 		private void tick(){
 			stateTicks++;
 			markDirty();
-			if(world.isClient)
-				return;
 			
 			// wait until first tick to load symbols
 			loadDelayedSymbols();
-			loadDelayedTransfer(false);
+			loadDelayedTransfer(world.isClient);
+			if(world.isClient)
+				return;
+			
 			// in case of invalid saves
 			if(state != CourierState.SLEEP && currentTransfer == null)
 				state = CourierState.SLEEP;
@@ -394,8 +397,14 @@ public class CourierBlock extends BlockWithEntity implements AttunableBlock{
 		private void loadDelayedSymbols(){
 			if(!delayedSymbols.isEmpty()){
 				for(BlockPos blockPos : delayedSymbols)
-					if(world.getBlockEntity(blockPos) instanceof ControlSymbolBlock.BE symbolBe)
-						symbolBe.connect(this);
+					if(world.getBlockEntity(blockPos) instanceof ControlSymbolBlock.BE symbolBe){
+						if(Objects.equals(symbolBe.linkedCourierPos, pos)){
+							// symbol is already linked to this (e.g. resyncing the client), use existing instance
+							addSymbol(symbolBe.instance);
+						}else
+							symbolBe.connect(this);
+					}else
+						Arcana.LOGGER.warn("Tried to load non-existent control symbol at {}", blockPos);
 				delayedSymbols.clear();
 				markDirtyAndSync();
 			}
